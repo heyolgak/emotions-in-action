@@ -12,7 +12,7 @@ struct EmotionsInActionApp: App {
             NavigationStack {
                 ContinentsView()
             }
-            .preferredColorScheme(.light)
+            .preferredColorScheme(.dark)
         }
     }
 

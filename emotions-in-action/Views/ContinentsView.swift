@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContinentsView: View {
     private let emotions = EmotionData.all
+    @State private var activeTab: NavBarTab = .atlas
 
     var body: some View {
         GeometryReader { geo in
@@ -59,11 +60,12 @@ struct ContinentsView: View {
                     }
                     .font(.system(size: 15, weight: .semibold))
                     .tracking(1.4)
-                    .position(x: center.x, y: center.y + 100)
+                    .position(x: center.x + (emotion.id == "disgust" ? -40 : 0),
+                              y: center.y + 100)
                     .allowsHitTesting(false)
                 }
 
-                // Title + footer
+                // Title
                 VStack {
                     Text("How do you\nfeel today, Olga?")
                         .font(.system(size: 34, weight: .regular, design: .serif))
@@ -75,14 +77,20 @@ struct ContinentsView: View {
                         .padding(.horizontal, 24)
                         .padding(.top, 76)
                     Spacer()
+                }
+
+                // Footnote + floating tab bar
+                VStack(spacing: 12) {
+                    Spacer()
                     Text("Based on the Ekmans' Atlas of Emotions")
-                        .font(.system(size: 13))
-                        .tracking(-0.08)
+                        .font(.footnote)
                         .foregroundStyle(Color(red: 235/255, green: 235/255, blue: 245/255).opacity(0.5))
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity, alignment: .center)
-                        .padding(.bottom, 110)
+                    NavBar(active: $activeTab)
                 }
+                .padding(.bottom, 22)
+                .ignoresSafeArea(.container, edges: .bottom)
             }
         }
         .navigationBarHidden(true)
