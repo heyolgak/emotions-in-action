@@ -65,7 +65,7 @@ struct ContinentsView: View {
 
                 // Title + footer
                 VStack {
-                    Text("Olga, how do you\nfeel today?")
+                    Text("How do you\nfeel today, Olga?")
                         .font(.system(size: 34, weight: .regular, design: .serif))
                         .tracking(-0.5)
                         .lineSpacing(38 - 32)
