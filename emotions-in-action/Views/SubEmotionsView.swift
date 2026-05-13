@@ -56,7 +56,7 @@ struct SubEmotionsView: View {
             Spacer(minLength: 0)
             scrollableChart
         }
-        .background(Color.white)
+        .background(Color(red: 26/255, green: 26/255, blue: 26/255))
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -87,7 +87,7 @@ struct SubEmotionsView: View {
                 // No equivalent on the web — kept as a small Raleway-light–style helper.
                 Text("Tap a state to learn more")
                     .font(.raleway(size: 16, weight: .regular))
-                    .foregroundStyle(Color.textPrimary)
+                    .foregroundStyle(Color(red: 235/255, green: 235/255, blue: 245/255).opacity(0.55))
             }
             Spacer()
         }
@@ -201,20 +201,13 @@ struct SubEmotionsView: View {
 
         return ZStack(alignment: .bottom) {
             Canvas { context, size in
-                // Pre-fill the canvas with white so each shape's multiply
-                // composites onto an opaque white backdrop — matching the
-                // page background that SVG's `mix-blend-mode: multiply`
-                // blends against.
                 context.fill(
                     Path(CGRect(origin: .zero, size: size)),
-                    with: .color(.white)
+                    with: .color(Color(red: 26/255, green: 26/255, blue: 26/255))
                 )
 
                 for (idx, state) in drawOrder(for: emotion) {
                     let l = layout(for: state, gw: gw, gh: gh)
-                    // Per-emotion silhouette: anger=triangle, sadness=basis curve,
-                    // enjoyment=bulbous bezier, fear=faceted asymmetric bezier,
-                    // disgust=20-facet wavy edges (deterministic per state index).
                     let path = EmotionShape.path(
                         emotionID: emotion.id,
                         leftBase:  CGPoint(x: l.leftX,  y: l.baseY),
@@ -222,17 +215,11 @@ struct SubEmotionsView: View {
                         rightBase: CGPoint(x: l.rightX, y: l.baseY),
                         seed: UInt64(idx + 1) &* 2654435761
                     )
-                    // Match SVG's two-step composite for `mix-blend-mode:
-                    // multiply`: rasterize the gradient (with its per-stop
-                    // alpha) into an isolated layer first, then composite
-                    // the finished layer onto the canvas with multiply.
+                    // On the dark backdrop, use additive (plusLighter) blending
+                    // so overlapping gradient-filled shapes brighten where they
+                    // stack — the dark-mode analogue of the original multiply.
                     context.drawLayer { layer in
-                        layer.blendMode = .multiply
-                        // states.js per-path gradient: x1 = xScale(rangeMin),
-                        // x2 = xScale(rangeMax), y1 = y2 = yScale(0).
-                        // GraphicsContext gradients use absolute canvas
-                        // coordinates, so the gradient spans the shape's
-                        // base correctly without UnitPoint conversion.
+                        layer.blendMode = .plusLighter
                         layer.fill(path, with: .linearGradient(
                             stops,
                             startPoint: CGPoint(x: l.leftX,  y: l.baseY),
@@ -508,16 +495,17 @@ struct SubEmotionsView: View {
         // SCSS `stroke: $text-color` (#4D4D4D); labels use `%raleway-light`
         // (font-weight 200 → Font.Weight.thin) at 0.8em (~14 pt).
         let usableWidth = max(width - 2 * scaleEndPadding, 0)
+        let axisColor = Color(red: 235/255, green: 235/255, blue: 245/255).opacity(0.45)
         return VStack(spacing: 15) {
             ZStack(alignment: .topLeading) {
                 Rectangle()
-                    .fill(Color.textPrimary)
+                    .fill(axisColor)
                     .frame(width: usableWidth, height: 1)
                     .offset(x: scaleEndPadding, y: 0)
 
                 ForEach(0...10, id: \.self) { i in
                     Rectangle()
-                        .fill(Color.textPrimary)
+                        .fill(axisColor)
                         .frame(width: 1, height: 10)
                         .offset(x: scaleEndPadding + CGFloat(i) / 10 * usableWidth, y: 0)
                 }
@@ -534,7 +522,7 @@ struct SubEmotionsView: View {
                 Text("MOST INTENSE")
             }
             .font(.raleway(size: 14, weight: .regular))
-            .foregroundStyle(Color.textPrimary)
+            .foregroundStyle(axisColor)
             .padding(.horizontal, scaleEndPadding)
             .frame(width: width)
         }

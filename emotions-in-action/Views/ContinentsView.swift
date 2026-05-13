@@ -6,7 +6,7 @@ struct ContinentsView: View {
     var body: some View {
         GeometryReader { geo in
             ZStack {
-                Color.white.ignoresSafeArea()
+                Color(red: 26/255, green: 26/255, blue: 26/255).ignoresSafeArea()
 
                 // Animated ring canvas
                 TimelineView(.animation) { timeline in
@@ -31,36 +31,57 @@ struct ContinentsView: View {
                 // Emotion name labels
                 ForEach(Array(emotions.enumerated()), id: \.offset) { index, emotion in
                     let center = ContinentLayout.center(emotionIndex: index, in: geo.size)
-                    Text(emotion.name.uppercased())
-                        .font(.raleway(size: 16, weight: .regular))
-                        .foregroundStyle(emotion.color)
-                        .position(x: center.x, y: center.y + 100)
-                        .allowsHitTesting(false)
+                    let soft: Color = {
+                        // Pick the palette stop that reads best as luminous text:
+                        // anger / sadness need a deeper, more saturated shade than
+                        // their pale palette tails; the others look right with the
+                        // lightest stop.
+                        let palette = emotion.colorPalette
+                        let row: [Double] = {
+                            switch emotion.id {
+                            case "anger":   return palette[2]  // [212, 65, 63] — vivid red
+                            case "sadness": return palette[3]  // [44, 139, 200] — saturated mid-blue
+                            default:        return palette.last ?? [255, 255, 255]
+                            }
+                        }()
+                        return Color(red: row[0]/255, green: row[1]/255, blue: row[2]/255)
+                    }()
+                    ZStack {
+                        Text(emotion.name.uppercased())
+                            .foregroundStyle(emotion.color)
+                            .blur(radius: 7)
+                            .opacity(0.67)
+                        Text(emotion.name.uppercased())
+                            .foregroundStyle(emotion.color)
+                            .blur(radius: 2)
+                        Text(emotion.name.uppercased())
+                            .foregroundStyle(soft)
+                    }
+                    .font(.system(size: 15, weight: .semibold))
+                    .tracking(1.4)
+                    .position(x: center.x, y: center.y + 100)
+                    .allowsHitTesting(false)
                 }
 
                 // Title + footer
                 VStack {
-                    VStack(alignment: .center, spacing: 0) {
-                        Text("ATLAS")
-                        Text("OF")
-                        Text("EMOTIONS")
-                    }
-                    .font(.raleway(size: 32, weight: .regular))
-                    .tracking(1)
-                    .foregroundStyle(Color.black)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .padding(.top, 36)
+                    Text("Olga, how do you\nfeel today?")
+                        .font(.system(size: 34, weight: .regular, design: .serif))
+                        .tracking(-0.5)
+                        .lineSpacing(38 - 32)
+                        .foregroundStyle(Color.white)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 24)
+                        .padding(.top, 76)
                     Spacer()
-                    VStack(spacing: 4) {
-                        Text("Five continents of emotion.")
-                        Text("Tap one to explore what you feel.")
-                    }
-                    .font(.raleway(size: 16, weight: .regular))
-                    .foregroundStyle(Color.textPrimary)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .padding(.bottom, 28)
+                    Text("Based on the Ekmans' Atlas of Emotions")
+                        .font(.system(size: 13))
+                        .tracking(-0.08)
+                        .foregroundStyle(Color(red: 235/255, green: 235/255, blue: 245/255).opacity(0.5))
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.bottom, 110)
                 }
             }
         }
