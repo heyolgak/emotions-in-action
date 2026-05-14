@@ -2,7 +2,6 @@ import SwiftUI
 
 struct ContinentsView: View {
     private let emotions = EmotionData.all
-    @State private var activeTab: NavBarTab = .atlas
 
     var body: some View {
         GeometryReader { geo in
@@ -79,18 +78,16 @@ struct ContinentsView: View {
                     Spacer()
                 }
 
-                // Footnote + floating tab bar
-                VStack(spacing: 12) {
+                // Footnote — sits above the system tab bar's safe-area inset.
+                VStack {
                     Spacer()
                     Text("Based on the Ekmans' Atlas of Emotions")
                         .font(.footnote)
                         .foregroundStyle(Color(red: 235/255, green: 235/255, blue: 245/255).opacity(0.5))
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity, alignment: .center)
-                    NavBar(active: $activeTab)
+                        .padding(.bottom, 16)
                 }
-                .padding(.bottom, 22)
-                .ignoresSafeArea(.container, edges: .bottom)
             }
         }
         .navigationBarHidden(true)
