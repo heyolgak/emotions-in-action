@@ -95,7 +95,7 @@ struct ContinentsView: View {
         }
         .navigationBarHidden(true)
         .navigationDestination(for: Emotion.self) { emotion in
-            SubEmotionsView(emotion: emotion)
+            EmotionsView(emotion: emotion)
         }
     }
 

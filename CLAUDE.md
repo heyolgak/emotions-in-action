@@ -23,8 +23,8 @@ emotions-in-action/
     │   └── MountainShape.swift      # Triangle/mountain shape for state intensities
     └── Views/
         ├── ContinentsView.swift     # Root: animated ring of continents w/ tap targets
-        ├── SubEmotionsView.swift    # States for a chosen emotion
-        └── SubEmotionDetailView.swift
+        ├── EmotionsView.swift    # States for a chosen emotion
+        └── EmotionDetailView.swift
 ```
 
 Navigation uses `NavigationStack` with value-based `NavigationLink(value: emotion)`.

@@ -13,8 +13,8 @@
 		AA000000000000000000002C /* Emotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000002B /* Emotion.swift */; };
 		AA000000000000000000003C /* EmotionData.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000003B /* EmotionData.swift */; };
 		AA000000000000000000004C /* ContinentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000004B /* ContinentsView.swift */; };
-		AA000000000000000000005C /* SubEmotionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000005B /* SubEmotionsView.swift */; };
-		AA000000000000000000006C /* SubEmotionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000006B /* SubEmotionDetailView.swift */; };
+		AA000000000000000000005C /* EmotionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000005B /* EmotionsView.swift */; };
+		AA000000000000000000006C /* EmotionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000006B /* EmotionDetailView.swift */; };
 		AA000000000000000000007C /* ContinentBlob.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000007B /* ContinentBlob.swift */; };
 		AA000000000000000000008C /* MountainShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000008B /* MountainShape.swift */; };
 		AA000000000000000000011C /* NavBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000011B /* NavBar.swift */; };
@@ -29,8 +29,8 @@
 		AA000000000000000000002B /* Emotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Emotion.swift; sourceTree = "<group>"; };
 		AA000000000000000000003B /* EmotionData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmotionData.swift; sourceTree = "<group>"; };
 		AA000000000000000000004B /* ContinentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContinentsView.swift; sourceTree = "<group>"; };
-		AA000000000000000000005B /* SubEmotionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubEmotionsView.swift; sourceTree = "<group>"; };
-		AA000000000000000000006B /* SubEmotionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubEmotionDetailView.swift; sourceTree = "<group>"; };
+		AA000000000000000000005B /* EmotionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmotionsView.swift; sourceTree = "<group>"; };
+		AA000000000000000000006B /* EmotionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmotionDetailView.swift; sourceTree = "<group>"; };
 		AA000000000000000000007B /* ContinentBlob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContinentBlob.swift; sourceTree = "<group>"; };
 		AA000000000000000000008B /* MountainShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MountainShape.swift; sourceTree = "<group>"; };
 		AA000000000000000000011B /* NavBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavBar.swift; sourceTree = "<group>"; };
@@ -93,8 +93,8 @@
 			isa = PBXGroup;
 			children = (
 				AA000000000000000000004B /* ContinentsView.swift */,
-				AA000000000000000000005B /* SubEmotionsView.swift */,
-				AA000000000000000000006B /* SubEmotionDetailView.swift */,
+				AA000000000000000000005B /* EmotionsView.swift */,
+				AA000000000000000000006B /* EmotionDetailView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -201,8 +201,8 @@
 				AA000000000000000000002C /* Emotion.swift in Sources */,
 				AA000000000000000000003C /* EmotionData.swift in Sources */,
 				AA000000000000000000004C /* ContinentsView.swift in Sources */,
-				AA000000000000000000005C /* SubEmotionsView.swift in Sources */,
-				AA000000000000000000006C /* SubEmotionDetailView.swift in Sources */,
+				AA000000000000000000005C /* EmotionsView.swift in Sources */,
+				AA000000000000000000006C /* EmotionDetailView.swift in Sources */,
 				AA000000000000000000007C /* ContinentBlob.swift in Sources */,
 				AA000000000000000000008C /* MountainShape.swift in Sources */,
 				AA000000000000000000011C /* NavBar.swift in Sources */,
