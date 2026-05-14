@@ -18,6 +18,7 @@
 		AA000000000000000000007C /* ContinentBlob.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000007B /* ContinentBlob.swift */; };
 		AA000000000000000000008C /* MountainShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000008B /* MountainShape.swift */; };
 		AA000000000000000000011C /* NavBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000011B /* NavBar.swift */; };
+		AA000000000000000000012C /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000012B /* CalendarView.swift */; };
 		AA000000000000000000009C /* Color+Emotions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000009B /* Color+Emotions.swift */; };
 		AA000000000000000000010C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000010B /* Assets.xcassets */; };
 /* End PBXBuildFile section */
@@ -34,6 +35,7 @@
 		AA000000000000000000007B /* ContinentBlob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContinentBlob.swift; sourceTree = "<group>"; };
 		AA000000000000000000008B /* MountainShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MountainShape.swift; sourceTree = "<group>"; };
 		AA000000000000000000011B /* NavBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavBar.swift; sourceTree = "<group>"; };
+		AA000000000000000000012B /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
 		AA000000000000000000009B /* Color+Emotions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Emotions.swift"; sourceTree = "<group>"; };
 		AA000000000000000000010B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AA000000000000000000020B /* emotions-in-action.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "emotions-in-action.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -95,6 +97,7 @@
 				AA000000000000000000004B /* ContinentsView.swift */,
 				AA000000000000000000005B /* SubEmotionsView.swift */,
 				AA000000000000000000006B /* SubEmotionDetailView.swift */,
+				AA000000000000000000012B /* CalendarView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -206,6 +209,7 @@
 				AA000000000000000000007C /* ContinentBlob.swift in Sources */,
 				AA000000000000000000008C /* MountainShape.swift in Sources */,
 				AA000000000000000000011C /* NavBar.swift in Sources */,
+				AA000000000000000000012C /* CalendarView.swift in Sources */,
 				AA000000000000000000009C /* Color+Emotions.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

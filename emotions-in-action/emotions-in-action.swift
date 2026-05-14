@@ -9,10 +9,8 @@ struct EmotionsInActionApp: App {
 
     var body: some Scene {
         WindowGroup {
-            NavigationStack {
-                ContinentsView()
-            }
-            .preferredColorScheme(.dark)
+            NavBar()
+                .preferredColorScheme(.dark)
         }
     }
 
