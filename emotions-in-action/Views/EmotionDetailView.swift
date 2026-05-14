@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Web-style tooltip: rectangular white card with a thin outside stroke and a
 /// soft shadow. Sized to its text content so descriptions never clip.
-struct SubEmotionDetailCallout: View {
+struct EmotionDetailCallout: View {
     let state: EmotionState
     let emotion: Emotion
     let onClose: () -> Void
@@ -13,7 +13,8 @@ struct SubEmotionDetailCallout: View {
                 // Match the chart's state labels: 18pt Raleway regular uppercased
                 // in the emotion's color.
                 Text(state.name.uppercased())
-                    .font(.raleway(size: 18, weight: .regular))
+                    .font(.system(size: 17, weight: .bold))
+                    .tracking(1.4)
                     .foregroundStyle(emotion.color)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -31,9 +32,9 @@ struct SubEmotionDetailCallout: View {
             // Body text matches the header's "Tap a state to learn more"
             // size (16pt). Color matches the name per design.
             Text(state.description)
-                .font(.raleway(size: 16, weight: .regular))
+                .font(.system(size: 15, weight: .regular))
                 .foregroundStyle(emotion.color)
-                .lineSpacing(3)
+                .lineSpacing(5)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 14)
@@ -52,7 +53,7 @@ struct SubEmotionDetailCallout: View {
 #Preview {
     ZStack {
         Color.gray.opacity(0.1).ignoresSafeArea()
-        SubEmotionDetailCallout(
+        EmotionDetailCallout(
             state: EmotionData.fear.states.first(where: { $0.id == "anxiety" })
                 ?? EmotionData.anger.states[0],
             emotion: EmotionData.fear,

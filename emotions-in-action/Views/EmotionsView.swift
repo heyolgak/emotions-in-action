@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct SubEmotionsView: View {
+struct EmotionsView: View {
     let emotion: Emotion
 
     @State private var selectedState: EmotionState?
@@ -39,7 +39,7 @@ struct SubEmotionsView: View {
     // doesn't clip against the chart's top edge.
     // = 6 * collisionLevelOffset + halfH + labelGap + margin = 144 + 12 + 16 + 8
     private let labelTopReserve: CGFloat = 180
-    private let labelFontSize: CGFloat = 18
+    private let labelFontSize: CGFloat = 13
 
     private let minChartWidth: CGFloat = 720
     // Inset at the very start and end of the scale (NOT around the whole
@@ -82,11 +82,12 @@ struct SubEmotionsView: View {
             VStack(alignment: .leading, spacing: 4) {
                 // section-text h1 on the web: 46px, font-weight normal (400), uppercased.
                 Text(emotion.name.uppercased())
-                    .font(.raleway(size: 36, weight: .regular))
+                    .font(.system(size: 34, weight: .regular, design: .serif))
+                    .tracking(0.5)
                     .foregroundStyle(emotion.color)
-                // No equivalent on the web — kept as a small Raleway-light–style helper.
                 Text("Tap a state to learn more")
-                    .font(.raleway(size: 16, weight: .regular))
+                    .font(.system(size: 15, weight: .regular))
+                    .tracking(-0.24)
                     .foregroundStyle(Color(red: 235/255, green: 235/255, blue: 245/255).opacity(0.55))
             }
             Spacer()
@@ -277,7 +278,8 @@ struct SubEmotionsView: View {
                     selectState(item.state)
                 } label: {
                     Text(item.state.name.uppercased())
-                        .font(.raleway(size: labelFontSize, weight: .regular))
+                        .font(.system(size: labelFontSize, weight: .semibold))
+                        .tracking(1)
                         .foregroundStyle(emotion.color)
                         .fixedSize()
                         .frame(minHeight: 44)
@@ -295,7 +297,7 @@ struct SubEmotionsView: View {
                     anchor: anchor.center,
                     chartSize: CGSize(width: gw, height: gh)
                 ) {
-                    SubEmotionDetailCallout(
+                    EmotionDetailCallout(
                         state: selected,
                         emotion: emotion,
                         onClose: { selectedState = nil }
@@ -481,9 +483,12 @@ struct SubEmotionsView: View {
     }
 
     private func labelWidth(_ text: String) -> CGFloat {
-        let uiFont = UIFont(name: "Raleway", size: labelFontSize)
-            ?? UIFont.systemFont(ofSize: labelFontSize)
-        return (text as NSString).size(withAttributes: [.font: uiFont]).width
+        let uiFont = UIFont.systemFont(ofSize: labelFontSize, weight: .semibold)
+        let tracked = NSAttributedString(string: text, attributes: [
+            .font: uiFont,
+            .kern: 1.0,
+        ])
+        return tracked.size().width
     }
 
     // MARK: - Bottom axis
@@ -521,7 +526,8 @@ struct SubEmotionsView: View {
                 Spacer()
                 Text("MOST INTENSE")
             }
-            .font(.raleway(size: 14, weight: .regular))
+            .font(.system(size: 11, weight: .semibold))
+            .tracking(1.5)
             .foregroundStyle(axisColor)
             .padding(.horizontal, scaleEndPadding)
             .frame(width: width)
@@ -530,5 +536,5 @@ struct SubEmotionsView: View {
 }
 
 #Preview {
-    NavigationStack { SubEmotionsView(emotion: EmotionData.anger) }
+    NavigationStack { EmotionsView(emotion: EmotionData.anger) }
 }
