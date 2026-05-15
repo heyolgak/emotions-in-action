@@ -19,6 +19,8 @@
 		AA000000000000000000008C /* MountainShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000008B /* MountainShape.swift */; };
 		AA000000000000000000011C /* NavBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000011B /* NavBar.swift */; };
 		AA000000000000000000012C /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000012B /* CalendarView.swift */; };
+		AA000000000000000000013C /* ConfirmationToast.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000013B /* ConfirmationToast.swift */; };
+		AA000000000000000000014C /* LoggedEmotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000014B /* LoggedEmotion.swift */; };
 		AA000000000000000000009C /* Color+Emotions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000009B /* Color+Emotions.swift */; };
 		AA000000000000000000010C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000010B /* Assets.xcassets */; };
 /* End PBXBuildFile section */
@@ -36,6 +38,8 @@
 		AA000000000000000000008B /* MountainShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MountainShape.swift; sourceTree = "<group>"; };
 		AA000000000000000000011B /* NavBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavBar.swift; sourceTree = "<group>"; };
 		AA000000000000000000012B /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
+		AA000000000000000000013B /* ConfirmationToast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmationToast.swift; sourceTree = "<group>"; };
+		AA000000000000000000014B /* LoggedEmotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoggedEmotion.swift; sourceTree = "<group>"; };
 		AA000000000000000000009B /* Color+Emotions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Emotions.swift"; sourceTree = "<group>"; };
 		AA000000000000000000010B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AA000000000000000000020B /* emotions-in-action.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "emotions-in-action.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -87,6 +91,7 @@
 			children = (
 				AA000000000000000000002B /* Emotion.swift */,
 				AA000000000000000000003B /* EmotionData.swift */,
+				AA000000000000000000014B /* LoggedEmotion.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -108,6 +113,7 @@
 				AA000000000000000000007B /* ContinentBlob.swift */,
 				AA000000000000000000008B /* MountainShape.swift */,
 				AA000000000000000000011B /* NavBar.swift */,
+				AA000000000000000000013B /* ConfirmationToast.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -210,6 +216,8 @@
 				AA000000000000000000008C /* MountainShape.swift in Sources */,
 				AA000000000000000000011C /* NavBar.swift in Sources */,
 				AA000000000000000000012C /* CalendarView.swift in Sources */,
+				AA000000000000000000013C /* ConfirmationToast.swift in Sources */,
+				AA000000000000000000014C /* LoggedEmotion.swift in Sources */,
 				AA000000000000000000009C /* Color+Emotions.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -269,7 +277,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -327,7 +335,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -352,7 +360,7 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -381,7 +389,7 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
