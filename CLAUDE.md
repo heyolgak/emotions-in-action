@@ -125,3 +125,4 @@ Prefer `xcodebuild build` over `clean build` during iteration — full cleans ar
 - This is a personal/learning "vibecoding" project — bias toward small, focused changes and preserving the existing visual style.
 - Visual changes are easier to evaluate in the simulator than to reason about from code; when unsure, say so rather than guessing.
 - When adding new emotions or states, update `EmotionData.swift` — it's the single source of truth.
+- Ask before creating a new git branch. Don't infer the strategy from context (e.g. "previous PR merged → new branch") — propose a name and wait for confirmation. Same goes for branch deletion, force pushes, and other shared-state git operations.
