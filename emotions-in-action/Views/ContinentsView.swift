@@ -169,6 +169,13 @@ struct ContinentsView: View {
     }
 }
 
-#Preview {
+#Preview("Default (dark)") {
     NavigationStack { ContinentsView() }
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Dynamic Type XL") {
+    NavigationStack { ContinentsView() }
+        .preferredColorScheme(.dark)
+        .dynamicTypeSize(.accessibility5)
 }

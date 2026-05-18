@@ -191,3 +191,36 @@ private struct LCG {
         return CGFloat(bits) / CGFloat(UInt32.max)
     }
 }
+
+private struct EmotionShapeGallery: View {
+    private let ids = ["anger", "sadness", "enjoyment", "fear", "disgust"]
+    var body: some View {
+        VStack(spacing: 24) {
+            ForEach(Array(ids.enumerated()), id: \.offset) { i, id in
+                VStack(spacing: 6) {
+                    Text(id.uppercased())
+                        .font(.caption2)
+                        .tracking(1.2)
+                        .foregroundStyle(.secondary)
+                    EmotionLandscapeShape(emotionID: id, seed: UInt64(i + 1) &* 2654435761)
+                        .fill(.tint)
+                        .frame(height: 80)
+                }
+            }
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(red: 26/255, green: 26/255, blue: 26/255))
+    }
+}
+
+#Preview("Default (dark)") {
+    EmotionShapeGallery()
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Dynamic Type XL") {
+    EmotionShapeGallery()
+        .preferredColorScheme(.dark)
+        .dynamicTypeSize(.accessibility5)
+}

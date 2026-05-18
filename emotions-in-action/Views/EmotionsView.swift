@@ -489,6 +489,13 @@ struct EmotionsView: View {
     }
 }
 
-#Preview {
+#Preview("Default (dark)") {
     NavigationStack { EmotionsView(emotion: EmotionData.anger) }
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Dynamic Type XL") {
+    NavigationStack { EmotionsView(emotion: EmotionData.anger) }
+        .preferredColorScheme(.dark)
+        .dynamicTypeSize(.accessibility5)
 }

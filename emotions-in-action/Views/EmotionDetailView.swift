@@ -65,18 +65,31 @@ struct EmotionDetailCallout: View {
     }
 }
 
-#Preview {
-    Color(red: 26/255, green: 26/255, blue: 26/255)
-        .ignoresSafeArea()
-        .sheet(isPresented: .constant(true)) {
-            EmotionDetailCallout(
-                state: EmotionData.fear.states.first(where: { $0.id == "anxiety" })
-                    ?? EmotionData.anger.states[0],
-                emotion: EmotionData.fear,
-                onCancel: {},
-                onLog: {}
-            )
-            .presentationDetents([.medium])
-            .presentationDragIndicator(.hidden)
-        }
+private struct EmotionDetailCalloutPreviewHost: View {
+    var body: some View {
+        Color(red: 26/255, green: 26/255, blue: 26/255)
+            .ignoresSafeArea()
+            .sheet(isPresented: .constant(true)) {
+                EmotionDetailCallout(
+                    state: EmotionData.fear.states.first(where: { $0.id == "anxiety" })
+                        ?? EmotionData.anger.states[0],
+                    emotion: EmotionData.fear,
+                    onCancel: {},
+                    onLog: {}
+                )
+                .presentationDetents([.medium])
+                .presentationDragIndicator(.hidden)
+            }
+    }
+}
+
+#Preview("Default (dark)") {
+    EmotionDetailCalloutPreviewHost()
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Dynamic Type XL") {
+    EmotionDetailCalloutPreviewHost()
+        .preferredColorScheme(.dark)
+        .dynamicTypeSize(.accessibility5)
 }

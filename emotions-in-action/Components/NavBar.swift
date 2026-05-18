@@ -93,6 +93,13 @@ private struct CalendarGlyph: View {
     }
 }
 
-#Preview {
+#Preview("Default (dark)") {
     NavBar()
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Dynamic Type XL") {
+    NavBar()
+        .preferredColorScheme(.dark)
+        .dynamicTypeSize(.accessibility5)
 }
