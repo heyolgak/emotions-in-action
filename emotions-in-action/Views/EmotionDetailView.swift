@@ -1,76 +1,95 @@
 import SwiftUI
 
-/// Web-style tooltip: rectangular white card with a thin outside stroke and a
-/// soft shadow. Sized to its text content so descriptions never clip.
+/// Sheet content shown when a state is tapped. The enclosing sheet provides
+/// the Liquid Glass surface and the drag-indicator dismiss affordance, so
+/// this view is pure content: name, definition, and the action pair.
 struct EmotionDetailCallout: View {
     let state: EmotionState
     let emotion: Emotion
-    let onClose: () -> Void
+    let onCancel: () -> Void
+    let onLog: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .top, spacing: 8) {
-                // Match the chart's state labels: 18pt Raleway regular uppercased
-                // in the emotion's color.
-                Text(state.name.uppercased())
-                    .font(.system(size: 17, weight: .bold))
-                    .tracking(1.4)
-                    .foregroundStyle(emotion.color)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+        VStack(alignment: .leading, spacing: 10) {
+            Text(state.name.uppercased())
+                .font(.system(size: 24, weight: .medium, design: .serif))
+                .tracking(1.4)
+                .foregroundStyle(emotion.color)
+                .frame(maxWidth: .infinity, alignment: .leading)
 
-                Button(action: onClose) {
-                    Image(systemName: "xmark")
-                        .font(.system(size: 14, weight: .regular))
+            Text(state.description)
+                .font(.system(size: 15))
+                .tracking(-0.24)
+                .lineSpacing(4)
+                .foregroundStyle(emotion.color.opacity(0.92))
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+            // Liquid Glass capsules. Tints are deliberately translucent
+            // (the JSX design uses ${color}55 / ${color}33 — 33% / 20%)
+            // so the glass material's translucency and refraction read,
+            // instead of saturating into a solid filled pill.
+            VStack(spacing: 10) {
+                Button(action: onLog) {
+                    Text("Log this emotion")
+                        .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(emotion.color)
-                        .frame(width: 24, height: 24)
-                        .contentShape(Rectangle())
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
                 }
                 .buttonStyle(.plain)
-            }
+                .glassEffect(
+                    .regular.tint(emotion.color.opacity(0.40)).interactive(),
+                    in: .capsule
+                )
 
-            // Body text matches the header's "Tap a state to learn more"
-            // size (16pt). Color matches the name per design.
-            Text(state.description)
-                .font(.system(size: 15, weight: .regular))
-                .foregroundStyle(emotion.color)
-                .lineSpacing(5)
-                .fixedSize(horizontal: false, vertical: true)
+                Button(role: .cancel, action: onCancel) {
+                    Text("Cancel")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(emotion.color)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
+                }
+                .buttonStyle(.plain)
+                .glassEffect(
+                    .regular.tint(emotion.color.opacity(0.12)).interactive(),
+                    in: .capsule
+                )
+            }
+            .padding(.top, 6)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
-        .frame(maxWidth: 280, alignment: .leading)
+        .padding(.horizontal, 20)
+        .padding(.top, 24)
+        .padding(.bottom, 20)
         .fixedSize(horizontal: false, vertical: true)
-        .background(Color.white)
-        .overlay(
-            Rectangle()
-                .stroke(emotion.color, lineWidth: 1)
-        )
-        .shadow(color: Color.black.opacity(0.15), radius: 4, x: 0, y: 2)
     }
 }
 
-private struct EmotionDetailCalloutPreviewWrapper: View {
+private struct EmotionDetailCalloutPreviewHost: View {
     var body: some View {
-        ZStack {
-            Color.gray.opacity(0.1).ignoresSafeArea()
-            EmotionDetailCallout(
-                state: EmotionData.fear.states.first(where: { $0.id == "anxiety" })
-                    ?? EmotionData.anger.states[0],
-                emotion: EmotionData.fear,
-                onClose: {}
-            )
-        }
+        Color(red: 26/255, green: 26/255, blue: 26/255)
+            .ignoresSafeArea()
+            .sheet(isPresented: .constant(true)) {
+                EmotionDetailCallout(
+                    state: EmotionData.fear.states.first(where: { $0.id == "anxiety" })
+                        ?? EmotionData.anger.states[0],
+                    emotion: EmotionData.fear,
+                    onCancel: {},
+                    onLog: {}
+                )
+                .presentationDetents([.medium])
+                .presentationDragIndicator(.hidden)
+            }
     }
 }
 
 #Preview("Default (dark)") {
-    EmotionDetailCalloutPreviewWrapper()
+    EmotionDetailCalloutPreviewHost()
         .preferredColorScheme(.dark)
 }
 
 #Preview("Dynamic Type XL") {
-    EmotionDetailCalloutPreviewWrapper()
+    EmotionDetailCalloutPreviewHost()
         .preferredColorScheme(.dark)
         .dynamicTypeSize(.accessibility5)
 }

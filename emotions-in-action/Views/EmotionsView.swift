@@ -5,6 +5,15 @@ struct EmotionsView: View {
 
     @State private var selectedState: EmotionState?
     @State private var scrollPositionID: String?
+    @State private var toastItem: ToastItem?
+    @State private var loggedEmotions: [LoggedEmotion] = []
+    @State private var sheetContentHeight: CGFloat = 220
+
+    private struct ToastItem: Equatable, Identifiable {
+        let id = UUID()
+        let name: String
+        let color: Color
+    }
 
     private let domainMax: Double = 10.0
     // Per-emotion Y scale: most emotions cap at 10, sadness's 1.25× isosceles
@@ -58,6 +67,46 @@ struct EmotionsView: View {
         }
         .background(Color(red: 26/255, green: 26/255, blue: 26/255))
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $selectedState) { state in
+            EmotionDetailCallout(
+                state: state,
+                emotion: emotion,
+                onCancel: { selectedState = nil },
+                onLog: { logEmotion(state) }
+            )
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                proxy.size.height
+            } action: { newHeight in
+                sheetContentHeight = newHeight
+            }
+            .presentationDetents([.height(sheetContentHeight)])
+            .presentationDragIndicator(.hidden)
+        }
+        .overlay(alignment: .top) {
+            if let toast = toastItem {
+                ConfirmationToast(emotionName: toast.name, color: toast.color)
+                    .padding(.top, 64)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .id(toast.id)
+            }
+        }
+        .animation(.spring(duration: 0.35), value: toastItem)
+    }
+
+    private func logEmotion(_ state: EmotionState) {
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        loggedEmotions.append(LoggedEmotion(
+            date: .now,
+            emotionID: emotion.id,
+            stateID: state.id
+        ))
+        selectedState = nil
+        let item = ToastItem(name: state.name, color: emotion.color)
+        toastItem = item
+        Task {
+            try? await Task.sleep(for: .milliseconds(2500))
+            if toastItem?.id == item.id { toastItem = nil }
+        }
     }
 
     private func selectState(_ state: EmotionState) {
@@ -196,9 +245,6 @@ struct EmotionsView: View {
             Gradient.Stop(color: $0.color, location: CGFloat($0.location))
         })
         let placed = placedLabels(gw: gw, gh: gh)
-        let calloutAnchor: PlacedLabel? = selectedState.flatMap { sel in
-            placed.first(where: { $0.state.id == sel.id })
-        }
 
         return ZStack(alignment: .bottom) {
             Canvas { context, size in
@@ -290,20 +336,6 @@ struct EmotionsView: View {
                 .opacity(labelOpacity(for: item.state))
             }
             .animation(.easeInOut(duration: 0.3), value: selectedState?.id)
-
-            // Web-style tooltip callout, anchored above the selected label.
-            if let anchor = calloutAnchor, let selected = selectedState {
-                CalloutPositioner(
-                    anchor: anchor.center,
-                    chartSize: CGSize(width: gw, height: gh)
-                ) {
-                    EmotionDetailCallout(
-                        state: selected,
-                        emotion: emotion,
-                        onClose: { selectedState = nil }
-                    )
-                }
-            }
         }
         .frame(width: gw, height: gh)
         .clipped()
@@ -339,84 +371,6 @@ struct EmotionsView: View {
         .scrollTargetLayout()
         .frame(width: gw, height: 1, alignment: .topLeading)
         .allowsHitTesting(false)
-    }
-
-    /// Positions a callout near `anchor` (the tapped label's center), offset
-    /// upward so the callout sits above the label. Clamps horizontally to the
-    /// chart bounds so callouts at the edges don't get clipped, and flips to
-    /// below the label if there isn't enough vertical room above.
-    private struct CalloutPositioner<Content: View>: View {
-        let anchor: CGPoint
-        let chartSize: CGSize
-        @ViewBuilder var content: () -> Content
-
-        private let edgeMargin: CGFloat = 8
-        private let labelHalfHeight: CGFloat = 14
-        private let gap: CGFloat = 10
-
-        var body: some View {
-            content()
-                .background(
-                    GeometryReader { geo in
-                        Color.clear.preference(
-                            key: CalloutSizeKey.self,
-                            value: geo.size
-                        )
-                    }
-                )
-                .modifier(CalloutPlacement(
-                    anchor: anchor,
-                    chartSize: chartSize,
-                    edgeMargin: edgeMargin,
-                    labelHalfHeight: labelHalfHeight,
-                    gap: gap
-                ))
-        }
-    }
-
-    private struct CalloutSizeKey: PreferenceKey {
-        static var defaultValue: CGSize = .zero
-        static func reduce(value: inout CGSize, nextValue: () -> CGSize) {
-            value = nextValue()
-        }
-    }
-
-    private struct CalloutPlacement: ViewModifier {
-        let anchor: CGPoint
-        let chartSize: CGSize
-        let edgeMargin: CGFloat
-        let labelHalfHeight: CGFloat
-        let gap: CGFloat
-        @State private var size: CGSize = .zero
-
-        func body(content: Content) -> some View {
-            content
-                .onPreferenceChange(CalloutSizeKey.self) { size = $0 }
-                .position(resolvedCenter)
-                .opacity(size == .zero ? 0 : 1)
-        }
-
-        private var resolvedCenter: CGPoint {
-            let halfW = size.width / 2
-            let halfH = size.height / 2
-
-            let minX = halfW + edgeMargin
-            let maxX = chartSize.width - halfW - edgeMargin
-            let centerX = max(minX, min(anchor.x, maxX))
-
-            let aboveCenterY = anchor.y - labelHalfHeight - gap - halfH
-            let belowCenterY = anchor.y + labelHalfHeight + gap + halfH
-            let centerY: CGFloat
-            if aboveCenterY - halfH >= edgeMargin {
-                centerY = aboveCenterY
-            } else if belowCenterY + halfH <= chartSize.height - edgeMargin {
-                centerY = belowCenterY
-            } else {
-                centerY = max(halfH + edgeMargin,
-                              min(aboveCenterY, chartSize.height - halfH - edgeMargin))
-            }
-            return CGPoint(x: centerX, y: centerY)
-        }
     }
 
     // MARK: - Label placement (collision detection)
