@@ -19,6 +19,13 @@ struct CalendarView: View {
     }
 }
 
-#Preview {
+#Preview("Default (dark)") {
     NavigationStack { CalendarView() }
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Dynamic Type XL") {
+    NavigationStack { CalendarView() }
+        .preferredColorScheme(.dark)
+        .dynamicTypeSize(.accessibility5)
 }

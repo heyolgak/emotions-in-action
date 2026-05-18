@@ -50,14 +50,27 @@ struct EmotionDetailCallout: View {
     }
 }
 
-#Preview {
-    ZStack {
-        Color.gray.opacity(0.1).ignoresSafeArea()
-        EmotionDetailCallout(
-            state: EmotionData.fear.states.first(where: { $0.id == "anxiety" })
-                ?? EmotionData.anger.states[0],
-            emotion: EmotionData.fear,
-            onClose: {}
-        )
+private struct EmotionDetailCalloutPreviewWrapper: View {
+    var body: some View {
+        ZStack {
+            Color.gray.opacity(0.1).ignoresSafeArea()
+            EmotionDetailCallout(
+                state: EmotionData.fear.states.first(where: { $0.id == "anxiety" })
+                    ?? EmotionData.anger.states[0],
+                emotion: EmotionData.fear,
+                onClose: {}
+            )
+        }
     }
+}
+
+#Preview("Default (dark)") {
+    EmotionDetailCalloutPreviewWrapper()
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Dynamic Type XL") {
+    EmotionDetailCalloutPreviewWrapper()
+        .preferredColorScheme(.dark)
+        .dynamicTypeSize(.accessibility5)
 }
