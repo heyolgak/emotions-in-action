@@ -9,6 +9,8 @@ struct EmotionsView: View {
     @State private var loggedEmotions: [LoggedEmotion] = []
     @State private var sheetContentHeight: CGFloat = 220
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     private struct ToastItem: Equatable, Identifiable {
         let id = UUID()
         let name: String
@@ -87,15 +89,26 @@ struct EmotionsView: View {
             .presentationDetents([.height(sheetContentHeight)])
             .presentationDragIndicator(.hidden)
         }
-        .overlay(alignment: .top) {
+        .overlay(alignment: .bottom) {
             if let toast = toastItem {
                 ConfirmationToast(emotionName: toast.name, color: toast.color)
-                    .padding(.top, 64)
-                    .transition(.move(edge: .top).combined(with: .opacity))
+                    // Sit where the action sheet was: roughly the upper half of
+                    // the dismissed sheet's content area. Sheet height is captured
+                    // in `sheetContentHeight`; the 0.6 factor places the toast
+                    // near the sheet's top edge so the dismiss → confirm motion
+                    // feels continuous in the same screen region.
+                    .padding(.bottom, max(sheetContentHeight * 0.6, 80))
+                    .transition(toastTransition)
                     .id(toast.id)
             }
         }
-        .animation(.spring(duration: 0.35), value: toastItem)
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.35), value: toastItem)
+    }
+
+    private var toastTransition: AnyTransition {
+        reduceMotion
+            ? .opacity
+            : .move(edge: .bottom).combined(with: .opacity)
     }
 
     private func logEmotion(_ state: EmotionState) {
