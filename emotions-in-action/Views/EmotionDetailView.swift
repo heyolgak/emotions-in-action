@@ -42,6 +42,8 @@ struct EmotionDetailCallout: View {
                     .regular.tint(emotion.color.opacity(0.40)).interactive(),
                     in: .capsule
                 )
+                .accessibilityLabel("Log \(state.name)")
+                .accessibilityHint("Records this emotion in your calendar")
 
                 Button(role: .cancel, action: onCancel) {
                     Text("Cancel")

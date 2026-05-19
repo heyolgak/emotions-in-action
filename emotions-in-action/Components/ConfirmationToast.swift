@@ -21,6 +21,8 @@ struct ConfirmationToast: View {
         .padding(.vertical, 12)
         .glassEffect(.regular, in: .capsule)
         .accessibilityElement(children: .combine)
+        .accessibilityLabel("Logged \(emotionName)")
+        .accessibilityAddTraits(.isStaticText)
     }
 }
 

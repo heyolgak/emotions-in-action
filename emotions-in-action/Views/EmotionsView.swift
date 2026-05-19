@@ -103,6 +103,9 @@ struct EmotionsView: View {
         selectedState = nil
         let item = ToastItem(name: state.name, color: emotion.color)
         toastItem = item
+        // Toast auto-dismisses in 2.5s — too fast for VoiceOver users to
+        // navigate to it, so announce the confirmation directly.
+        UIAccessibility.post(notification: .announcement, argument: "Logged \(state.name)")
         Task {
             try? await Task.sleep(for: .milliseconds(2500))
             if toastItem?.id == item.id { toastItem = nil }
