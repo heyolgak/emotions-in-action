@@ -3,6 +3,12 @@ import SwiftUI
 /// Sheet content shown when a state is tapped. The enclosing sheet provides
 /// the Liquid Glass surface and the drag-indicator dismiss affordance, so
 /// this view is pure content: name, definition, and the action pair.
+///
+/// HIG note: a standard sheet places Cancel on the leading toolbar edge and
+/// Done on the trailing edge. This view intentionally uses inline body
+/// buttons instead because the sheet is a single content-sized detent acting
+/// as a callout — the buttons are part of the content, not chrome — and the
+/// Liquid Glass capsule treatment is the design language for the action pair.
 struct EmotionDetailCallout: View {
     let state: EmotionState
     let emotion: Emotion
