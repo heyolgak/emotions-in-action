@@ -291,6 +291,7 @@ struct EmotionsView: View {
             .onTapGesture {
                 if selectedState != nil { selectedState = nil }
             }
+            .accessibilityHidden(true)
 
             // Tap targets
             ForEach(emotion.states) { state in
@@ -307,6 +308,9 @@ struct EmotionsView: View {
                 }
                 .buttonStyle(.plain)
                 .position(x: l.peakX, y: gh - height / 2)
+                // Duplicate hit-target sitting under the visible label Button —
+                // hide from VoiceOver so each peak announces once.
+                .accessibilityHidden(true)
             }
 
             // Hidden scroll-target markers — one per state at its peakX,
@@ -334,6 +338,8 @@ struct EmotionsView: View {
                 .buttonStyle(.plain)
                 .position(item.center)
                 .opacity(labelOpacity(for: item.state))
+                .accessibilityLabel(item.state.name)
+                .accessibilityHint("Opens details for \(item.state.name)")
             }
             .animation(.easeInOut(duration: 0.3), value: selectedState?.id)
         }
@@ -486,6 +492,9 @@ struct EmotionsView: View {
             .padding(.horizontal, scaleEndPadding)
             .frame(width: width)
         }
+        // Decorative scale legend — the peak labels carry the meaningful
+        // content for VoiceOver.
+        .accessibilityHidden(true)
     }
 }
 
