@@ -340,6 +340,11 @@ struct EmotionsView: View {
                 .opacity(labelOpacity(for: item.state))
                 .accessibilityLabel(item.state.name)
                 .accessibilityHint("Opens details for \(item.state.name)")
+                // VoiceOver order = visual left→right by peakX. `placed` is
+                // returned in data order (stable diffing), so we set per-item
+                // sort priority. Higher = read first; negating peakX puts the
+                // leftmost (least-intense) peak first.
+                .accessibilitySortPriority(-Double(item.center.x))
             }
             .animation(.easeInOut(duration: 0.3), value: selectedState?.id)
         }
