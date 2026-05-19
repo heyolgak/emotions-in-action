@@ -12,13 +12,13 @@ struct EmotionDetailCallout: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(state.name.uppercased())
-                .font(.system(size: 24, weight: .medium, design: .serif))
+                .font(.system(.title2, design: .serif).weight(.medium))
                 .tracking(1.4)
                 .foregroundStyle(emotion.color)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             Text(state.description)
-                .font(.system(size: 15))
+                .font(.subheadline)
                 .tracking(-0.24)
                 .lineSpacing(4)
                 .foregroundStyle(emotion.color.opacity(0.92))
@@ -32,7 +32,7 @@ struct EmotionDetailCallout: View {
             VStack(spacing: 10) {
                 Button(action: onLog) {
                     Text("Log this emotion")
-                        .font(.system(size: 17, weight: .semibold))
+                        .font(.headline)
                         .foregroundStyle(emotion.color)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
@@ -47,7 +47,7 @@ struct EmotionDetailCallout: View {
 
                 Button(role: .cancel, action: onCancel) {
                     Text("Cancel")
-                        .font(.system(size: 17, weight: .semibold))
+                        .font(.headline)
                         .foregroundStyle(emotion.color)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)

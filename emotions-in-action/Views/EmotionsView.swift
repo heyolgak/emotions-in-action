@@ -139,11 +139,11 @@ struct EmotionsView: View {
             VStack(alignment: .leading, spacing: 4) {
                 // section-text h1 on the web: 46px, font-weight normal (400), uppercased.
                 Text(emotion.name.uppercased())
-                    .font(.system(size: 34, weight: .regular, design: .serif))
+                    .font(.system(.largeTitle, design: .serif).weight(.regular))
                     .tracking(0.5)
                     .foregroundStyle(emotion.color)
                 Text("Tap a state to learn more")
-                    .font(.system(size: 15, weight: .regular))
+                    .font(.subheadline)
                     .tracking(-0.24)
                     .foregroundStyle(Color(red: 235/255, green: 235/255, blue: 245/255).opacity(0.55))
             }

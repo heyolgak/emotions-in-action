@@ -13,7 +13,7 @@ struct ConfirmationToast: View {
                 .frame(width: 10, height: 10)
                 .shadow(color: color, radius: 6)
             Text("\(emotionName) logged")
-                .font(.system(size: 17, weight: .semibold))
+                .font(.headline)
                 .tracking(-0.4)
                 .foregroundStyle(.white)
         }
