@@ -3,6 +3,16 @@ import SwiftUI
 struct ContinentsView: View {
     private let emotions = EmotionData.all
 
+    // Clockwise sweep from 12 o'clock — anger at top, then sadness (right),
+    // enjoyment (bottom), disgust (bottom-left), fear (top-left).
+    private static let voiceOverSortPriority: [String: Double] = [
+        "anger": 5,
+        "sadness": 4,
+        "enjoyment": 3,
+        "disgust": 2,
+        "fear": 1,
+    ]
+
     var body: some View {
         GeometryReader { geo in
             ZStack {
@@ -17,15 +27,21 @@ struct ContinentsView: View {
                 }
                 .ignoresSafeArea()
 
-                // Invisible tap targets — one Circle per continent, centred on it
+                // Invisible tap targets — one Circle per continent, centred on it.
+                // Closest neighbor pair (disgust ↔ enjoyment) sits ~0.156 × height
+                // apart; cap diameter below that so tap regions don't overlap.
+                let tapDiameter = min(200, geo.size.height * 0.14)
                 ForEach(Array(emotions.enumerated()), id: \.offset) { index, emotion in
                     let center = ContinentLayout.center(emotionIndex: index, in: geo.size)
                     NavigationLink(value: emotion) {
                         Circle()
                             .fill(Color.clear)
-                            .frame(width: 200, height: 200)
+                            .frame(width: tapDiameter, height: tapDiameter)
                     }
                     .position(center)
+                    .accessibilityLabel(emotion.name)
+                    .accessibilityHint("Opens \(emotion.name) states")
+                    .accessibilitySortPriority(Self.voiceOverSortPriority[emotion.id] ?? 0)
                 }
 
                 // Emotion name labels
@@ -62,6 +78,7 @@ struct ContinentsView: View {
                     .position(x: center.x + (emotion.id == "disgust" ? -40 : 0),
                               y: center.y + 100)
                     .allowsHitTesting(false)
+                    .accessibilityHidden(true)
                 }
 
                 // Title
