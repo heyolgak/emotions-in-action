@@ -66,6 +66,11 @@ struct EmotionsView: View {
             scrollableChart
         }
         .background(Color(red: 26/255, green: 26/255, blue: 26/255))
+        // Chart peak labels and the bottom axis are `.position()`-laid with
+        // hand-computed collision rects — they can't scale arbitrarily without
+        // breaking layout. Cap the whole view at .xxLarge so accessibility
+        // sizes still tick up flow-laid header text without overflowing peaks.
+        .dynamicTypeSize(...(.xxLarge))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $selectedState) { state in
             EmotionDetailCallout(
