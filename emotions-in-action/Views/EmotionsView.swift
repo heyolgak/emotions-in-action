@@ -71,6 +71,11 @@ struct EmotionsView: View {
         // breaking layout. Cap the whole view at .xxLarge so accessibility
         // sizes still tick up flow-laid header text without overflowing peaks.
         .dynamicTypeSize(...(.xxLarge))
+        // Intentional: no `.navigationTitle` — the visible emotion title is
+        // hand-laid in `headerView` (uppercased serif, custom tracking), matching
+        // the Atlas tab's hand-laid title convention. `.inline` keeps the system
+        // nav bar at standard height so the back chevron sits compact above the
+        // chart instead of reserving large-title space.
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $selectedState) { state in
             EmotionDetailCallout(
