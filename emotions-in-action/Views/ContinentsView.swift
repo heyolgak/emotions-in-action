@@ -28,15 +28,18 @@ struct ContinentsView: View {
                 .ignoresSafeArea()
 
                 // Invisible tap targets — one Circle per continent, centred on it.
-                // Closest neighbor pair (disgust ↔ enjoyment) sits ~0.156 × height
-                // apart; cap diameter below that so tap regions don't overlap.
-                let tapDiameter = min(200, geo.size.height * 0.14)
+                // 200pt is generous on purpose: the visible blob extends to ~240pt
+                // diameter with breath/drift, and the continent visually wanders ±25pt
+                // off `base` while the hit circle stays put — a tighter target makes
+                // taps feel unreliable. The only real overlap is disgust ↔ enjoyment
+                // (~0.156 × height apart), and z-order routes those taps to enjoyment,
+                // which is the visually-on-top blob at that pair.
                 ForEach(Array(emotions.enumerated()), id: \.offset) { index, emotion in
                     let center = ContinentLayout.center(emotionIndex: index, in: geo.size)
                     NavigationLink(value: emotion) {
                         Circle()
                             .fill(Color.clear)
-                            .frame(width: tapDiameter, height: tapDiameter)
+                            .frame(width: 200, height: 200)
                     }
                     .position(center)
                     .accessibilityLabel(emotion.name)
@@ -73,6 +76,10 @@ struct ContinentsView: View {
                         Text(emotion.name.uppercased())
                             .foregroundStyle(soft)
                     }
+                    // Fixed size on purpose — these are decorative map labels at
+                    // absolute `.position()`s, so they can't grow without
+                    // overflowing the screen edges. VoiceOver users get the
+                    // names via `accessibilityLabel` on the tap target above.
                     .font(.system(size: 15, weight: .semibold))
                     .tracking(1.4)
                     .position(x: center.x + (emotion.id == "disgust" ? -40 : 0),
@@ -84,7 +91,7 @@ struct ContinentsView: View {
                 // Title
                 VStack {
                     Text("How do you\nfeel today, Olga?")
-                        .font(.system(size: 34, weight: .regular, design: .serif))
+                        .font(.system(.largeTitle, design: .serif).weight(.regular))
                         .tracking(-0.5)
                         .lineSpacing(38 - 32)
                         .foregroundStyle(Color.white)
@@ -111,6 +118,11 @@ struct ContinentsView: View {
         .navigationDestination(for: Emotion.self) { emotion in
             EmotionsView(emotion: emotion)
         }
+        // The Atlas layout uses absolute `.position()` for continents and the
+        // hand-laid title, which can't grow with text. Cap Dynamic Type at
+        // .xxLarge so labels and title scale meaningfully without colliding
+        // with neighbors or overflowing the screen.
+        .dynamicTypeSize(.xSmall ... .xxLarge)
     }
 
     // MARK: - Drawing
