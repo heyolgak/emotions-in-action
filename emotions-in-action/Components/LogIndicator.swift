@@ -55,3 +55,15 @@ struct LogIndicator: View {
     }
     .preferredColorScheme(.dark)
 }
+
+#Preview("Indicators (Dynamic Type XL)") {
+    let make: (String) -> LoggedEmotion = { id in
+        LoggedEmotion(date: .now, emotionID: id, stateID: "")
+    }
+    return ZStack {
+        Color(red: 26/255, green: 26/255, blue: 26/255).ignoresSafeArea()
+        LogIndicator(logs: [make("sadness"), make("fear")])
+    }
+    .preferredColorScheme(.dark)
+    .dynamicTypeSize(.accessibility5)
+}
