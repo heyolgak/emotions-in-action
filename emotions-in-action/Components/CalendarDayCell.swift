@@ -6,6 +6,7 @@ import SwiftUI
 struct CalendarDayCell: View {
     let date: Date
     let today: Date
+    var logs: [LoggedEmotion] = []
 
     private var isToday: Bool { CalendarMath.sameDay(date, today) }
     private var isWeekend: Bool { CalendarMath.mondayIndex(date) >= 5 }
@@ -18,9 +19,7 @@ struct CalendarDayCell: View {
                 .frame(width: 34, height: 34)
                 .background(Circle().fill(isToday ? Color.white : .clear))
 
-            // Reserved height for the log indicator (added in a later PR);
-            // keeps cell heights stable now so the grid doesn't reflow later.
-            Color.clear.frame(height: 5)
+            LogIndicator(logs: logs)
         }
         .padding(.top, 10)
         .frame(maxWidth: .infinity, minHeight: 64)

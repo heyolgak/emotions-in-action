@@ -1,10 +1,13 @@
 import SwiftUI
+import SwiftData
 
 /// Root tab container. Wraps SwiftUI's `TabView` (backed by `UITabBar`) so the
 /// system handles the Liquid Glass material, Dynamic Type, scroll-edge
 /// behavior, and accessibility. The custom `AtlasGlyph` / `CalendarGlyph`
 /// drawings are pre-rendered to template `UIImage`s for `.tabItem`.
 struct NavBar: View {
+    @Environment(\.modelContext) private var modelContext
+
     var body: some View {
         TabView {
             NavigationStack { ContinentsView() }
@@ -19,6 +22,11 @@ struct NavBar: View {
                 }
         }
         .tint(.white)
+        .task {
+            #if DEBUG
+            DebugSeed.seedLogsIfEmpty(context: modelContext)
+            #endif
+        }
     }
 
     @MainActor private static let atlasIcon: UIImage    = render(AtlasGlyph(color: .white))
