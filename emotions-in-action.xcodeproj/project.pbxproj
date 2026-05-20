@@ -23,6 +23,8 @@
 		AA000000000000000000014C /* LoggedEmotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000014B /* LoggedEmotion.swift */; };
 		AA000000000000000000009C /* Color+Emotions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000009B /* Color+Emotions.swift */; };
 		AA000000000000000000010C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000010B /* Assets.xcassets */; };
+		AA000000000000000000015C /* CalendarMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000015B /* CalendarMath.swift */; };
+		AA000000000000000000016C /* GlassPill.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000016B /* GlassPill.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -42,6 +44,8 @@
 		AA000000000000000000014B /* LoggedEmotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoggedEmotion.swift; sourceTree = "<group>"; };
 		AA000000000000000000009B /* Color+Emotions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Emotions.swift"; sourceTree = "<group>"; };
 		AA000000000000000000010B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AA000000000000000000015B /* CalendarMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarMath.swift; sourceTree = "<group>"; };
+		AA000000000000000000016B /* GlassPill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassPill.swift; sourceTree = "<group>"; };
 		AA000000000000000000020B /* emotions-in-action.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "emotions-in-action.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -92,6 +96,7 @@
 				AA000000000000000000002B /* Emotion.swift */,
 				AA000000000000000000003B /* EmotionData.swift */,
 				AA000000000000000000014B /* LoggedEmotion.swift */,
+				AA000000000000000000015B /* CalendarMath.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -114,6 +119,7 @@
 				AA000000000000000000008B /* MountainShape.swift */,
 				AA000000000000000000011B /* NavBar.swift */,
 				AA000000000000000000013B /* ConfirmationToast.swift */,
+				AA000000000000000000016B /* GlassPill.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -219,6 +225,8 @@
 				AA000000000000000000013C /* ConfirmationToast.swift in Sources */,
 				AA000000000000000000014C /* LoggedEmotion.swift in Sources */,
 				AA000000000000000000009C /* Color+Emotions.swift in Sources */,
+				AA000000000000000000015C /* CalendarMath.swift in Sources */,
+				AA000000000000000000016C /* GlassPill.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
