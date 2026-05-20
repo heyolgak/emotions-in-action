@@ -17,6 +17,26 @@ extension Color {
     static let sadness = Color(hex: "4046A4")
     static let enjoyment = Color(hex: "F8881D")
     static let textPrimary = Color(hex: "4D4D4D")
+
+    // Lighter siblings used for log-block text/accent on the dark backdrop —
+    // the primary palette is too saturated to read at small sizes against the
+    // 20%-alpha tinted backgrounds used in the day-detail timeline.
+    static let angerSoft = Color(hex: "E36373")
+    static let fearSoft = Color(hex: "BD7AB8")
+    static let disgustSoft = Color(hex: "4E9F71")
+    static let sadnessSoft = Color(hex: "7B81C4")
+    static let enjoymentSoft = Color(hex: "FBB570")
+
+    static func softColor(forEmotionID id: String) -> Color {
+        switch id {
+        case "anger": return .angerSoft
+        case "fear": return .fearSoft
+        case "disgust": return .disgustSoft
+        case "sadness": return .sadnessSoft
+        case "enjoyment": return .enjoymentSoft
+        default: return .white
+        }
+    }
 }
 
 extension Font {
