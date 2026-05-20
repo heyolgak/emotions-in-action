@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 import CoreText
 
 @main
@@ -12,6 +13,7 @@ struct EmotionsInActionApp: App {
             NavBar()
                 .preferredColorScheme(.dark)
         }
+        .modelContainer(for: LoggedEmotion.self)
     }
 
     private static func registerCustomFonts() {

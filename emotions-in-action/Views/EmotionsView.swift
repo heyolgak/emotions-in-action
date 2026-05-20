@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 struct EmotionsView: View {
     let emotion: Emotion
@@ -6,10 +7,10 @@ struct EmotionsView: View {
     @State private var selectedState: EmotionState?
     @State private var scrollPositionID: String?
     @State private var toastItem: ToastItem?
-    @State private var loggedEmotions: [LoggedEmotion] = []
     @State private var sheetContentHeight: CGFloat = 220
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.modelContext) private var modelContext
 
     private struct ToastItem: Equatable, Identifiable {
         let id = UUID()
@@ -113,7 +114,7 @@ struct EmotionsView: View {
 
     private func logEmotion(_ state: EmotionState) {
         UINotificationFeedbackGenerator().notificationOccurred(.success)
-        loggedEmotions.append(LoggedEmotion(
+        modelContext.insert(LoggedEmotion(
             date: .now,
             emotionID: emotion.id,
             stateID: state.id

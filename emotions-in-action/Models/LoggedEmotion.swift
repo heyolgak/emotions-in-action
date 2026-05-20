@@ -1,8 +1,15 @@
 import Foundation
+import SwiftData
 
-struct LoggedEmotion: Identifiable, Hashable {
-    let id = UUID()
-    let date: Date
-    let emotionID: String
-    let stateID: String
+@Model
+final class LoggedEmotion {
+    var date: Date
+    var emotionID: String
+    var stateID: String
+
+    init(date: Date, emotionID: String, stateID: String) {
+        self.date = date
+        self.emotionID = emotionID
+        self.stateID = stateID
+    }
 }
