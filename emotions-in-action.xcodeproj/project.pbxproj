@@ -27,6 +27,8 @@
 		AA000000000000000000016C /* GlassPill.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000016B /* GlassPill.swift */; };
 		AA000000000000000000017C /* MonthDivider.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000017B /* MonthDivider.swift */; };
 		AA000000000000000000018C /* CalendarDayCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000018B /* CalendarDayCell.swift */; };
+		AA000000000000000000020C /* LogIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000020F /* LogIndicator.swift */; };
+		AA000000000000000000021C /* DebugSeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000021F /* DebugSeed.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -50,6 +52,8 @@
 		AA000000000000000000016B /* GlassPill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassPill.swift; sourceTree = "<group>"; };
 		AA000000000000000000017B /* MonthDivider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthDivider.swift; sourceTree = "<group>"; };
 		AA000000000000000000018B /* CalendarDayCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarDayCell.swift; sourceTree = "<group>"; };
+		AA000000000000000000020F /* LogIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogIndicator.swift; sourceTree = "<group>"; };
+		AA000000000000000000021F /* DebugSeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugSeed.swift; sourceTree = "<group>"; };
 		AA000000000000000000020B /* emotions-in-action.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "emotions-in-action.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -126,6 +130,8 @@
 				AA000000000000000000016B /* GlassPill.swift */,
 				AA000000000000000000017B /* MonthDivider.swift */,
 				AA000000000000000000018B /* CalendarDayCell.swift */,
+				AA000000000000000000020F /* LogIndicator.swift */,
+				AA000000000000000000021F /* DebugSeed.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -235,6 +241,8 @@
 				AA000000000000000000016C /* GlassPill.swift in Sources */,
 				AA000000000000000000017C /* MonthDivider.swift in Sources */,
 				AA000000000000000000018C /* CalendarDayCell.swift in Sources */,
+				AA000000000000000000020C /* LogIndicator.swift in Sources */,
+				AA000000000000000000021C /* DebugSeed.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 /// Scrolling Monday-first month grid (Screen 3). Days are non-tappable in
 /// this iteration; log dots and date detail come in later PRs.
@@ -16,12 +17,22 @@ struct CalendarView: View {
     @State private var scrollAnchorID: String?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Query(sort: \LoggedEmotion.date) private var allLogs: [LoggedEmotion]
+
+    private var logsByDate: [String: [LoggedEmotion]] {
+        Dictionary(grouping: allLogs) { CalendarMath.dateKey($0.date) }
+    }
 
     private let weeks: [[Date]]
     private let todayWeekID: String
     private static let monthsBefore = 4
     private static let monthsAfter = 4
-    private static let topInset: CGFloat = 210
+    private static let weekHeight: CGFloat = 72
+    // Chrome is a solid opaque band (no gradient) — matches iOS Calendar's
+    // chrome behavior. A hairline sits just below the weekday header in the
+    // same color as the inter-week separators.
+    private static let chromeHeight: CGFloat = 210
+    private static let topInset: CGFloat = chromeHeight
     private static let bottomInset: CGFloat = 60
 
     private static let monthNames = [
@@ -88,9 +99,9 @@ struct CalendarView: View {
 
     private var scroller: some View {
         ScrollView(showsIndicators: false) {
-            // Regular VStack (not Lazy): `.scrollPosition(id:)` needs every
-            // tracked row laid out so it can compute the initial offset to
-            // today. The full range is ~45 weeks — cheap to render eagerly.
+            // Regular VStack (not Lazy): proxy.scrollTo needs every row laid
+            // out so it can compute the offset to today. The full range is
+            // ~45 weeks — cheap to render eagerly.
             VStack(spacing: 0) {
                 Color.clear.frame(height: Self.topInset)
                 ForEach(Array(weeks.enumerated()), id: \.offset) { _, days in
@@ -117,7 +128,8 @@ struct CalendarView: View {
     }
 
     private func weekRow(_ days: [Date]) -> some View {
-        ZStack(alignment: .top) {
+        let byDate = logsByDate
+        return ZStack(alignment: .top) {
             Rectangle()
                 .fill(Self.hairlineColor)
                 .frame(height: 0.5)
@@ -125,7 +137,11 @@ struct CalendarView: View {
 
             HStack(spacing: 0) {
                 ForEach(days, id: \.timeIntervalSince1970) { d in
-                    CalendarDayCell(date: d, today: today)
+                    CalendarDayCell(
+                        date: d,
+                        today: today,
+                        logs: byDate[CalendarMath.dateKey(d)] ?? []
+                    )
                 }
             }
             .padding(.horizontal, 12)
@@ -139,7 +155,7 @@ struct CalendarView: View {
         VStack(spacing: 0) {
             ZStack(alignment: .topLeading) {
                 Self.backgroundColor
-                    .frame(height: 196)
+                    .frame(height: Self.chromeHeight)
                     .frame(maxWidth: .infinity)
 
                 VStack(alignment: .leading, spacing: 0) {
@@ -161,20 +177,17 @@ struct CalendarView: View {
                         .padding(.leading, 20)
                         .accessibilityAddTraits(.isHeader)
 
-                    Color.clear.frame(height: 18)  // 130 + 36 + 18 = 184
+                    Spacer(minLength: 0)
 
                     weekdayHeader
-                }
-            }
 
-            LinearGradient(
-                gradient: Gradient(stops: [
-                    .init(color: Self.backgroundColor, location: 0),
-                    .init(color: Self.backgroundColor.opacity(0), location: 1),
-                ]),
-                startPoint: .top, endPoint: .bottom
-            )
-            .frame(height: 14)
+                    Rectangle()
+                        .fill(Self.hairlineColor)
+                        .frame(height: 0.5)
+                        .padding(.horizontal, 12)
+                }
+                .frame(height: Self.chromeHeight)
+            }
 
             Spacer(minLength: 0)
         }
@@ -242,6 +255,9 @@ struct CalendarView: View {
         } else {
             proxy.scrollTo(todayWeekID, anchor: anchor)
         }
+        // Defensive: programmatic scrolls don't always update the
+        // scrollPosition binding, so set the chrome label directly.
+        setVisibleMonthToToday()
     }
 
     private func updateVisibleMonth(from id: String?) {
@@ -250,6 +266,12 @@ struct CalendarView: View {
         let cal = Calendar.current
         visibleMonthIndex = cal.component(.month, from: thursday) - 1
         visibleYear = cal.component(.year, from: thursday)
+    }
+
+    private func setVisibleMonthToToday() {
+        let cal = Calendar.current
+        visibleMonthIndex = cal.component(.month, from: today) - 1
+        visibleYear = cal.component(.year, from: today)
     }
 }
 
