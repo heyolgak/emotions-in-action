@@ -1,0 +1,262 @@
+import SwiftUI
+
+/// Scrolling Monday-first month grid (Screen 3). Days are non-tappable in
+/// this iteration; log dots and date detail come in later PRs.
+///
+/// Layout follows the design's absolute-positioned chrome: a fixed black
+/// mask covers the top 196pt of the screen, holding the year pill, large
+/// month title, and weekday header. The scroller sits behind the mask
+/// (`.ignoresSafeArea(edges: .top)`) so weeks fade out cleanly as they
+/// scroll under the chrome.
+struct CalendarMonthView: View {
+    let today: Date
+
+    @State private var visibleMonthIndex: Int
+    @State private var visibleYear: Int
+    @State private var scrollAnchorID: String?
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private let weeks: [[Date]]
+    private static let monthsBefore = 4
+    private static let monthsAfter = 4
+
+    private static let monthNames = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+    ]
+    private static let weekdayLetters = ["M", "T", "W", "T", "F", "S", "S"]
+
+    private static let backgroundColor = Color(red: 26/255, green: 26/255, blue: 26/255)
+    private static let weekdayColor = Color(red: 235/255, green: 235/255, blue: 245/255).opacity(0.55)
+    private static let weekendLetterColor = Color(red: 235/255, green: 235/255, blue: 245/255).opacity(0.32)
+    private static let hairlineColor = Color(red: 235/255, green: 235/255, blue: 245/255).opacity(0.18)
+
+    init(today: Date = .now) {
+        self.today = today
+        let cal = Calendar.current
+        let month = cal.component(.month, from: today) - 1
+        let year = cal.component(.year, from: today)
+        self._visibleMonthIndex = State(initialValue: month)
+        self._visibleYear = State(initialValue: year)
+        self.weeks = CalendarMath.weeksRange(
+            around: today,
+            monthsBefore: Self.monthsBefore,
+            monthsAfter: Self.monthsAfter
+        )
+    }
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            Self.backgroundColor.ignoresSafeArea()
+
+            ScrollViewReader { proxy in
+                scroller
+                    .onAppear { scrollToToday(proxy: proxy, animated: false) }
+
+                topChrome
+                bottomChrome(proxy: proxy)
+            }
+        }
+        .toolbar(.hidden, for: .navigationBar)
+        // Calendar chrome uses absolute positioning that can't scale
+        // arbitrarily without overlap — same pattern as the other tabs.
+        .dynamicTypeSize(...(.xxLarge))
+    }
+
+    // MARK: - Scroller
+
+    private var scroller: some View {
+        ScrollView(showsIndicators: false) {
+            LazyVStack(spacing: 0) {
+                ForEach(Array(weeks.enumerated()), id: \.offset) { _, days in
+                    weekBlock(days)
+                        .id(weekID(days))
+                }
+            }
+            .scrollTargetLayout()
+            .padding(.top, 210)
+            .padding(.bottom, 60)
+        }
+        .scrollPosition(id: $scrollAnchorID, anchor: .top)
+        .onChange(of: scrollAnchorID) { _, newID in
+            updateVisibleMonth(from: newID)
+        }
+        .ignoresSafeArea(edges: .top)
+    }
+
+    private func weekBlock(_ days: [Date]) -> some View {
+        VStack(spacing: 0) {
+            if let firstDay = firstOfMonth(in: days) {
+                MonthDivider(firstOfMonth: firstDay)
+            }
+            weekRow(days)
+        }
+    }
+
+    private func weekRow(_ days: [Date]) -> some View {
+        ZStack(alignment: .top) {
+            Rectangle()
+                .fill(Self.hairlineColor)
+                .frame(height: 0.5)
+                .padding(.horizontal, 12)
+
+            HStack(spacing: 0) {
+                ForEach(days, id: \.timeIntervalSince1970) { d in
+                    CalendarDayCell(date: d, today: today)
+                }
+            }
+            .padding(.horizontal, 12)
+        }
+        .frame(minHeight: 72)
+    }
+
+    // MARK: - Top chrome
+
+    private var topChrome: some View {
+        VStack(spacing: 0) {
+            // Solid black mask covering the chrome region.
+            ZStack(alignment: .topLeading) {
+                Self.backgroundColor
+                    .frame(height: 196)
+                    .frame(maxWidth: .infinity)
+
+                VStack(alignment: .leading, spacing: 0) {
+                    Color.clear.frame(height: 68)
+
+                    GlassPill(height: 40, horizontalPadding: 14) {
+                        Image(systemName: "chevron.left")
+                            .font(.system(size: 15, weight: .semibold))
+                        Text(String(visibleYear))
+                    }
+                    .padding(.leading, 16)
+
+                    Spacer().frame(height: 22)  // 68 + 40 + 22 = 130
+
+                    Text(Self.monthNames[visibleMonthIndex])
+                        .font(.system(size: 36, weight: .bold))
+                        .tracking(-1.0)
+                        .foregroundStyle(.white)
+                        .padding(.leading, 20)
+                        .accessibilityAddTraits(.isHeader)
+
+                    Spacer().frame(height: 18)  // 130 + 36 + 18 = 184
+
+                    weekdayHeader
+                }
+            }
+
+            // Soft fade so weeks emerge gradually as they scroll into view.
+            LinearGradient(
+                gradient: Gradient(stops: [
+                    .init(color: Self.backgroundColor, location: 0),
+                    .init(color: Self.backgroundColor.opacity(0), location: 1),
+                ]),
+                startPoint: .top, endPoint: .bottom
+            )
+            .frame(height: 14)
+
+            Spacer()
+        }
+        .allowsHitTesting(false)
+        .ignoresSafeArea(edges: .top)
+    }
+
+    private var weekdayHeader: some View {
+        HStack(spacing: 0) {
+            ForEach(0..<7, id: \.self) { i in
+                Text(Self.weekdayLetters[i])
+                    .font(.system(size: 13, weight: .medium))
+                    .tracking(0.5)
+                    .foregroundStyle(i >= 5 ? Self.weekendLetterColor : Self.weekdayColor)
+                    .frame(maxWidth: .infinity)
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.bottom, 6)
+        // Decorative — VoiceOver reads each day's date from CalendarDayCell.
+        .accessibilityHidden(true)
+    }
+
+    // MARK: - Bottom chrome (fade + Today pill)
+
+    private func bottomChrome(proxy: ScrollViewProxy) -> some View {
+        VStack(spacing: 0) {
+            Spacer()
+            ZStack(alignment: .bottomLeading) {
+                LinearGradient(
+                    gradient: Gradient(stops: [
+                        .init(color: Self.backgroundColor.opacity(0), location: 0),
+                        .init(color: Self.backgroundColor.opacity(0.85), location: 0.7),
+                        .init(color: Self.backgroundColor, location: 1),
+                    ]),
+                    startPoint: .top, endPoint: .bottom
+                )
+                .frame(height: 120)
+                .allowsHitTesting(false)
+
+                GlassPill(height: 42, horizontalPadding: 18) {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    scrollToToday(proxy: proxy, animated: true)
+                } content: {
+                    Text("Today")
+                }
+                .padding(.leading, 16)
+                .padding(.bottom, 26)
+                .accessibilityLabel("Scroll to today")
+            }
+        }
+    }
+
+    // MARK: - Helpers
+
+    private func weekID(_ week: [Date]) -> String {
+        CalendarMath.dateKey(week.first ?? today)
+    }
+
+    private func firstOfMonth(in week: [Date]) -> Date? {
+        week.first { Calendar.current.component(.day, from: $0) == 1 }
+    }
+
+    private var todayWeekID: String {
+        let week = weeks.first { row in
+            row.contains { CalendarMath.sameDay($0, today) }
+        }
+        return weekID(week ?? weeks.first ?? [])
+    }
+
+    private func scrollToToday(proxy: ScrollViewProxy, animated: Bool) {
+        // Anchor today's row about 40% from the top — matches the design's
+        // ~280pt offset on standard iPhone sizes and works across screen
+        // heights without hard-coding pixels.
+        let anchor = UnitPoint(x: 0.5, y: 0.4)
+        if animated, !reduceMotion {
+            withAnimation(.easeInOut(duration: 0.45)) {
+                proxy.scrollTo(todayWeekID, anchor: anchor)
+            }
+        } else {
+            proxy.scrollTo(todayWeekID, anchor: anchor)
+        }
+    }
+
+    private func updateVisibleMonth(from id: String?) {
+        guard let id, let week = weeks.first(where: { weekID($0) == id }) else { return }
+        // Use Thursday (column 3) as the "dominant" in-month day so the title
+        // switches as soon as the new month visually dominates the row.
+        let thursday = week[3]
+        let cal = Calendar.current
+        visibleMonthIndex = cal.component(.month, from: thursday) - 1
+        visibleYear = cal.component(.year, from: thursday)
+    }
+}
+
+#Preview("Default (dark)") {
+    NavigationStack { CalendarMonthView() }
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Dynamic Type XL") {
+    NavigationStack { CalendarMonthView() }
+        .preferredColorScheme(.dark)
+        .dynamicTypeSize(.accessibility5)
+}

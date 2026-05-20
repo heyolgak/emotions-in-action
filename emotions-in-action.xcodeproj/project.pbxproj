@@ -25,6 +25,9 @@
 		AA000000000000000000010C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000010B /* Assets.xcassets */; };
 		AA000000000000000000015C /* CalendarMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000015B /* CalendarMath.swift */; };
 		AA000000000000000000016C /* GlassPill.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000016B /* GlassPill.swift */; };
+		AA000000000000000000017C /* MonthDivider.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000017B /* MonthDivider.swift */; };
+		AA000000000000000000018C /* CalendarDayCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000018B /* CalendarDayCell.swift */; };
+		AA000000000000000000019C /* CalendarMonthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000019B /* CalendarMonthView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -46,6 +49,9 @@
 		AA000000000000000000010B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AA000000000000000000015B /* CalendarMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarMath.swift; sourceTree = "<group>"; };
 		AA000000000000000000016B /* GlassPill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassPill.swift; sourceTree = "<group>"; };
+		AA000000000000000000017B /* MonthDivider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthDivider.swift; sourceTree = "<group>"; };
+		AA000000000000000000018B /* CalendarDayCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarDayCell.swift; sourceTree = "<group>"; };
+		AA000000000000000000019B /* CalendarMonthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarMonthView.swift; sourceTree = "<group>"; };
 		AA000000000000000000020B /* emotions-in-action.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "emotions-in-action.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -108,6 +114,7 @@
 				AA000000000000000000005B /* EmotionsView.swift */,
 				AA000000000000000000006B /* EmotionDetailView.swift */,
 				AA000000000000000000012B /* CalendarView.swift */,
+				AA000000000000000000019B /* CalendarMonthView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -120,6 +127,8 @@
 				AA000000000000000000011B /* NavBar.swift */,
 				AA000000000000000000013B /* ConfirmationToast.swift */,
 				AA000000000000000000016B /* GlassPill.swift */,
+				AA000000000000000000017B /* MonthDivider.swift */,
+				AA000000000000000000018B /* CalendarDayCell.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -227,6 +236,9 @@
 				AA000000000000000000009C /* Color+Emotions.swift in Sources */,
 				AA000000000000000000015C /* CalendarMath.swift in Sources */,
 				AA000000000000000000016C /* GlassPill.swift in Sources */,
+				AA000000000000000000017C /* MonthDivider.swift in Sources */,
+				AA000000000000000000018C /* CalendarDayCell.swift in Sources */,
+				AA000000000000000000019C /* CalendarMonthView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
