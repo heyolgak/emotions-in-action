@@ -93,6 +93,9 @@ struct CalendarView: View {
         // Calendar chrome uses absolute positioning that can't scale
         // arbitrarily without overlap — same pattern as the other tabs.
         .dynamicTypeSize(...(.xxLarge))
+        .navigationDestination(for: Date.self) { date in
+            DayDetailView(initialDate: date, today: today)
+        }
     }
 
     // MARK: - Scroller
@@ -137,11 +140,14 @@ struct CalendarView: View {
 
             HStack(spacing: 0) {
                 ForEach(days, id: \.timeIntervalSince1970) { d in
-                    CalendarDayCell(
-                        date: d,
-                        today: today,
-                        logs: byDate[CalendarMath.dateKey(d)] ?? []
-                    )
+                    NavigationLink(value: d) {
+                        CalendarDayCell(
+                            date: d,
+                            today: today,
+                            logs: byDate[CalendarMath.dateKey(d)] ?? []
+                        )
+                    }
+                    .buttonStyle(.plain)
                 }
             }
             .padding(.horizontal, 12)

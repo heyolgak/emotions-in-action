@@ -29,6 +29,8 @@
 		AA000000000000000000018C /* CalendarDayCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000018B /* CalendarDayCell.swift */; };
 		AA000000000000000000020C /* LogIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000020F /* LogIndicator.swift */; };
 		AA000000000000000000021C /* DebugSeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000021F /* DebugSeed.swift */; };
+		AA000000000000000000022C /* WeekStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000022F /* WeekStrip.swift */; };
+		AA000000000000000000023C /* DayDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000023F /* DayDetailView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -54,6 +56,8 @@
 		AA000000000000000000018B /* CalendarDayCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarDayCell.swift; sourceTree = "<group>"; };
 		AA000000000000000000020F /* LogIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogIndicator.swift; sourceTree = "<group>"; };
 		AA000000000000000000021F /* DebugSeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugSeed.swift; sourceTree = "<group>"; };
+		AA000000000000000000022F /* WeekStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekStrip.swift; sourceTree = "<group>"; };
+		AA000000000000000000023F /* DayDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDetailView.swift; sourceTree = "<group>"; };
 		AA000000000000000000020B /* emotions-in-action.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "emotions-in-action.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -116,6 +120,7 @@
 				AA000000000000000000005B /* EmotionsView.swift */,
 				AA000000000000000000006B /* EmotionDetailView.swift */,
 				AA000000000000000000012B /* CalendarView.swift */,
+				AA000000000000000000023F /* DayDetailView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -132,6 +137,7 @@
 				AA000000000000000000018B /* CalendarDayCell.swift */,
 				AA000000000000000000020F /* LogIndicator.swift */,
 				AA000000000000000000021F /* DebugSeed.swift */,
+				AA000000000000000000022F /* WeekStrip.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -243,6 +249,8 @@
 				AA000000000000000000018C /* CalendarDayCell.swift in Sources */,
 				AA000000000000000000020C /* LogIndicator.swift in Sources */,
 				AA000000000000000000021C /* DebugSeed.swift in Sources */,
+				AA000000000000000000022C /* WeekStrip.swift in Sources */,
+				AA000000000000000000023C /* DayDetailView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
