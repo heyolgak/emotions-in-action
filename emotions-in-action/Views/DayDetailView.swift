@@ -85,7 +85,6 @@ struct DayDetailView: View {
                         .foregroundStyle(Self.emptyTextColor)
                         .frame(maxWidth: .infinity)
                         .offset(y: Self.chromeHeight + 10 * Self.hourHeight + 10)
-                        .accessibilityHidden(allLogs.isEmpty == false)
                 }
             }
         }
@@ -124,6 +123,8 @@ struct DayDetailView: View {
         let baseColor = emotion?.color ?? .white
         let textColor = Color.softColor(forEmotionID: log.emotionID)
 
+        let emotionName = emotion?.name ?? "Unknown"
+
         return ZStack(alignment: .topLeading) {
             RoundedRectangle(cornerRadius: 8, style: .continuous)
                 .fill(baseColor.opacity(0.2))
@@ -158,7 +159,7 @@ struct DayDetailView: View {
         .padding(.trailing, 14)
         .offset(y: top)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(stateName) at \(timeString(log.date))")
+        .accessibilityLabel("\(stateName) at \(timeString(log.date)), \(emotionName)")
     }
 
     // MARK: - Top chrome (back pill + week strip + title)
@@ -189,7 +190,7 @@ struct DayDetailView: View {
 
                     Color.clear.frame(height: 16)  // 68 + 40 + 16 = 124
 
-                    WeekStrip(selectedDate: selectedDate) { day in
+                    WeekStrip(selectedDate: selectedDate, today: today) { day in
                         selectedDate = day
                     }
 

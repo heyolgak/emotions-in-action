@@ -23,6 +23,23 @@ struct CalendarDayCell: View {
         }
         .padding(.top, 10)
         .frame(maxWidth: .infinity, minHeight: 64)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibilityDescription)
+    }
+
+    private var accessibilityDescription: String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "EEEE, MMMM d, yyyy"
+        let dateString = formatter.string(from: date)
+        let todayPrefix = isToday ? "Today, " : ""
+        let logSuffix: String
+        switch logs.count {
+        case 0: logSuffix = ""
+        case 1: logSuffix = ", 1 emotion logged"
+        default: logSuffix = ", \(logs.count) emotions logged"
+        }
+        return "\(todayPrefix)\(dateString)\(logSuffix)"
     }
 
     private var textColor: Color {
@@ -47,4 +64,20 @@ struct CalendarDayCell: View {
         .padding(.horizontal, 12)
     }
     .preferredColorScheme(.dark)
+}
+
+#Preview("Day cells (Dynamic Type XL)") {
+    let today = Calendar.current.date(from: DateComponents(year: 2026, month: 5, day: 13))!
+    return ZStack {
+        Color(red: 26/255, green: 26/255, blue: 26/255).ignoresSafeArea()
+        HStack(spacing: 0) {
+            ForEach(11..<18, id: \.self) { day in
+                let d = Calendar.current.date(from: DateComponents(year: 2026, month: 5, day: day))!
+                CalendarDayCell(date: d, today: today)
+            }
+        }
+        .padding(.horizontal, 12)
+    }
+    .preferredColorScheme(.dark)
+    .dynamicTypeSize(.accessibility5)
 }

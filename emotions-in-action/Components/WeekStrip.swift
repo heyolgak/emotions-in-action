@@ -5,6 +5,7 @@ import SwiftUI
 /// with white; weekends dim like in the month grid.
 struct WeekStrip: View {
     let selectedDate: Date
+    let today: Date
     let onSelect: (Date) -> Void
 
     private static let weekdayLetters = ["M", "T", "W", "T", "F", "S", "S"]
@@ -63,8 +64,12 @@ struct WeekStrip: View {
         let formatter = DateFormatter()
         formatter.dateStyle = .medium
         formatter.timeStyle = .none
-        let isSelected = CalendarMath.sameDay(day, selectedDate)
-        return "\(formatter.string(from: day))\(isSelected ? ", selected" : "")"
+        let base = formatter.string(from: day)
+        let traits = [
+            CalendarMath.sameDay(day, today) ? "today" : nil,
+            CalendarMath.sameDay(day, selectedDate) ? "selected" : nil,
+        ].compactMap { $0 }
+        return traits.isEmpty ? base : "\(base), \(traits.joined(separator: ", "))"
     }
 }
 
@@ -72,7 +77,17 @@ struct WeekStrip: View {
     let selected = Calendar.current.date(from: DateComponents(year: 2026, month: 5, day: 20))!
     return ZStack {
         Color(red: 26/255, green: 26/255, blue: 26/255).ignoresSafeArea()
-        WeekStrip(selectedDate: selected, onSelect: { _ in })
+        WeekStrip(selectedDate: selected, today: selected, onSelect: { _ in })
     }
     .preferredColorScheme(.dark)
+}
+
+#Preview("Week strip (Dynamic Type XL)") {
+    let selected = Calendar.current.date(from: DateComponents(year: 2026, month: 5, day: 20))!
+    return ZStack {
+        Color(red: 26/255, green: 26/255, blue: 26/255).ignoresSafeArea()
+        WeekStrip(selectedDate: selected, today: selected, onSelect: { _ in })
+    }
+    .preferredColorScheme(.dark)
+    .dynamicTypeSize(.accessibility5)
 }

@@ -50,3 +50,12 @@ struct MonthDivider: View {
     }
     .preferredColorScheme(.dark)
 }
+
+#Preview("Month divider (Dynamic Type XL)") {
+    ZStack {
+        Color(red: 26/255, green: 26/255, blue: 26/255).ignoresSafeArea()
+        MonthDivider(firstOfMonth: Calendar.current.date(from: DateComponents(year: 2026, month: 6, day: 1))!)
+    }
+    .preferredColorScheme(.dark)
+    .dynamicTypeSize(.accessibility5)
+}
