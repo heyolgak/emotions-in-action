@@ -94,7 +94,7 @@ struct CalendarView: View {
         // arbitrarily without overlap — same pattern as the other tabs.
         .dynamicTypeSize(...(.xxLarge))
         .navigationDestination(for: Date.self) { date in
-            DayDetailView(initialDate: date, today: today)
+            DayView(initialDate: date, today: today)
         }
     }
 

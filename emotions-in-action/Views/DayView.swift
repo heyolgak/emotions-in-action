@@ -4,7 +4,7 @@ import SwiftData
 /// Date detail (Screen 4): per-day 24-hour timeline. Tap a day from the
 /// month grid to push this view. The week strip at top lets the user pick
 /// a neighboring day without going back to the month view.
-struct DayDetailView: View {
+struct DayView: View {
     let initialDate: Date
     let today: Date
 
@@ -297,14 +297,14 @@ struct DayDetailView: View {
 
 #Preview("Default (dark)") {
     let today = Date()
-    return NavigationStack { DayDetailView(initialDate: today, today: today) }
+    return NavigationStack { DayView(initialDate: today, today: today) }
         .preferredColorScheme(.dark)
         .modelContainer(for: LoggedEmotion.self, inMemory: true)
 }
 
 #Preview("Dynamic Type XL") {
     let today = Date()
-    return NavigationStack { DayDetailView(initialDate: today, today: today) }
+    return NavigationStack { DayView(initialDate: today, today: today) }
         .preferredColorScheme(.dark)
         .dynamicTypeSize(.accessibility5)
         .modelContainer(for: LoggedEmotion.self, inMemory: true)
