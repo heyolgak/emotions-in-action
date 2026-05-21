@@ -26,6 +26,15 @@ struct DayView: View {
     private static let chromeHeight: CGFloat = 260
     private static let bottomInset: CGFloat = 80
 
+    // Hoisted out of `monthAbbreviation` so Xcode's preview "design-time
+    // string" macro doesn't wrap each literal — a 12-element array of
+    // wrapped string calls inside a func body blows the type-checker's
+    // budget and breaks the canvas while CLI builds remain fine.
+    private static let monthAbbreviations = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    ]
+
     init(initialDate: Date, today: Date) {
         self.initialDate = initialDate
         self.today = today
@@ -281,10 +290,9 @@ struct DayView: View {
     }
 
     private func monthAbbreviation(_ date: Date) -> String {
-        let abbr = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
-                    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
         let month = Calendar.current.component(.month, from: date)
-        return abbr[max(0, min(11, month - 1))]
+        let idx = max(0, min(Self.monthAbbreviations.count - 1, month - 1))
+        return Self.monthAbbreviations[idx]
     }
 
     private func timeString(_ date: Date) -> String {
