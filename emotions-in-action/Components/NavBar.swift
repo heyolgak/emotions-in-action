@@ -15,7 +15,7 @@ struct NavBar: View {
                     Image(uiImage: Self.atlasIcon)
                     Text("Atlas")
                 }
-            NavigationStack { CalendarView() }
+            CalendarTab()
                 .tabItem {
                     Image(uiImage: Self.calendarIcon)
                     Text("Calendar")
@@ -36,6 +36,25 @@ struct NavBar: View {
         let renderer = ImageRenderer(content: view.frame(width: 28, height: 28))
         renderer.scale = 3
         return (renderer.uiImage ?? UIImage()).withRenderingMode(.alwaysTemplate)
+    }
+}
+
+// MARK: - Calendar tab
+
+/// Wraps the Calendar tab so a future `YearView` can replace `CalendarView`
+/// by flipping `mode` (added in a later PR). `targetDate` is the scroll
+/// anchor passed to `CalendarView` — currently always today, set to the
+/// tapped month when the year view jumps the user into a specific month.
+private enum CalendarMode { case month, year }
+
+private struct CalendarTab: View {
+    @State private var mode: CalendarMode = .month
+    @State private var targetDate: Date = .now
+
+    var body: some View {
+        NavigationStack {
+            CalendarView(today: .now, initialScrollDate: targetDate)
+        }
     }
 }
 
