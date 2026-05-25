@@ -11,6 +11,8 @@ import SwiftData
 /// scroll under the chrome.
 struct CalendarView: View {
     let today: Date
+    let initialScrollDate: Date?
+    let onYearTap: (() -> Void)?
 
     @State private var visibleMonthIndex: Int
     @State private var visibleYear: Int
@@ -25,6 +27,7 @@ struct CalendarView: View {
 
     private let weeks: [[Date]]
     private let todayWeekID: String
+    private let initialAnchorID: String
     private static let monthsBefore = 4
     private static let monthsAfter = 4
     private static let weekHeight: CGFloat = 72
@@ -46,25 +49,48 @@ struct CalendarView: View {
     private static let weekendLetterColor = Color(red: 235/255, green: 235/255, blue: 245/255).opacity(0.32)
     private static let hairlineColor = Color(red: 235/255, green: 235/255, blue: 245/255).opacity(0.18)
 
-    init(today: Date = .now) {
+    init(today: Date = .now, initialScrollDate: Date? = nil, onYearTap: (() -> Void)? = nil) {
         self.today = today
+        self.initialScrollDate = initialScrollDate
+        self.onYearTap = onYearTap
+
         let cal = Calendar.current
+        let scrollTarget = initialScrollDate ?? today
+
+        // Widen the rendered window so both today and the scroll target sit
+        // within it — needed when YearView jumps the user to a month outside
+        // the default ±4-month range around today.
+        let monthGap = cal.dateComponents([.month], from: today, to: scrollTarget).month ?? 0
+        let monthsBefore = Self.monthsBefore + max(0, -monthGap)
+        let monthsAfter  = Self.monthsAfter  + max(0,  monthGap)
+
         let weeks = CalendarMath.weeksRange(
             around: today,
-            monthsBefore: Self.monthsBefore,
-            monthsAfter: Self.monthsAfter
+            monthsBefore: monthsBefore,
+            monthsAfter: monthsAfter
         )
         self.weeks = weeks
 
         let todayWeek = weeks.first { row in
             row.contains { CalendarMath.sameDay($0, today) }
         } ?? weeks.first ?? []
-        let id = CalendarMath.dateKey(todayWeek.first ?? today)
-        self.todayWeekID = id
-        self._scrollAnchorID = State(initialValue: id)
+        self.todayWeekID = CalendarMath.dateKey(todayWeek.first ?? today)
 
-        self._visibleMonthIndex = State(initialValue: cal.component(.month, from: today) - 1)
-        self._visibleYear = State(initialValue: cal.component(.year, from: today))
+        let anchorWeek: [Date]
+        if let initialScrollDate {
+            anchorWeek = weeks.first { row in
+                row.contains { CalendarMath.sameDay($0, initialScrollDate) }
+            } ?? todayWeek
+        } else {
+            anchorWeek = todayWeek
+        }
+        let anchorID = CalendarMath.dateKey(anchorWeek.first ?? today)
+        self.initialAnchorID = anchorID
+        self._scrollAnchorID = State(initialValue: anchorID)
+
+        let anchorThursday = anchorWeek.count > 3 ? anchorWeek[3] : (anchorWeek.first ?? today)
+        self._visibleMonthIndex = State(initialValue: cal.component(.month, from: anchorThursday) - 1)
+        self._visibleYear = State(initialValue: cal.component(.year, from: anchorThursday))
     }
 
     var body: some View {
@@ -78,7 +104,7 @@ struct CalendarView: View {
                         // Wait one runloop so the VStack has measured all
                         // weeks before we ask the proxy to scroll to today.
                         try? await Task.sleep(for: .milliseconds(80))
-                        proxy.scrollTo(todayWeekID, anchor: UnitPoint(x: 0.5, y: 0.4))
+                        proxy.scrollTo(initialAnchorID, anchor: UnitPoint(x: 0.5, y: 0.4))
                     }
                     .overlay(alignment: .bottom) {
                         bottomChromeContent(proxy: proxy)
@@ -167,7 +193,7 @@ struct CalendarView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Color.clear.frame(height: 68)
 
-                    GlassPill(height: 40, horizontalPadding: 14) {
+                    GlassPill(height: 40, horizontalPadding: 14, action: onYearTap) {
                         Image(systemName: "chevron.left")
                             .font(.system(size: 15, weight: .semibold))
                         Text(String(visibleYear))
