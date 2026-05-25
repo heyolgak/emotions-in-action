@@ -126,3 +126,5 @@ Prefer `xcodebuild build` over `clean build` during iteration — full cleans ar
 - Visual changes are easier to evaluate in the simulator than to reason about from code; when unsure, say so rather than guessing.
 - When adding new emotions or states, update `EmotionData.swift` — it's the single source of truth.
 - Ask before creating a new git branch. Don't infer the strategy from context (e.g. "previous PR merged → new branch") — propose a name and wait for confirmation. Same goes for branch deletion, force pushes, and other shared-state git operations.
+- **Never `git commit` or `git push` without an explicit, unambiguous instruction for *that* step.** Wording like "continue with PR N", "do PR N", or "build it" is *not* approval to commit or push — it's approval to write and verify the code. Stop after the build passes, show the diff, and wait. Approval for one PR's push does not roll forward to the next.
+- The user always opens pull requests themselves. After pushing a branch (only when explicitly told to push), hand back the GitHub "create PR" URL plus a ready-to-paste title and body — do not run `gh pr create` and do not suggest installing `gh`.
