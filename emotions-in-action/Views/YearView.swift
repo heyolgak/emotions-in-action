@@ -10,7 +10,6 @@ struct YearView: View {
     let onSelectMonth: (Date) -> Void
     let onTodayTap: () -> Void
 
-    @State private var scrollAnchor: Int?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let years: [Int]
@@ -36,26 +35,31 @@ struct YearView: View {
         let cy = Calendar.current.component(.year, from: today)
         self.currentYear = cy
         self.years = Array((cy - Self.yearsBefore)...(cy + Self.yearsAfter))
-        self._scrollAnchor = State(initialValue: cy)
     }
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             Self.backgroundColor.ignoresSafeArea()
 
-            ScrollView(showsIndicators: false) {
-                LazyVStack(alignment: .leading, spacing: 24) {
-                    ForEach(years, id: \.self) { year in
-                        yearSection(year)
-                            .id(year)
+            ScrollViewReader { proxy in
+                ScrollView(showsIndicators: false) {
+                    LazyVStack(alignment: .leading, spacing: 24) {
+                        ForEach(years, id: \.self) { year in
+                            yearSection(year)
+                                .id(year)
+                        }
                     }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 12)
+                    .padding(.bottom, 140)
                 }
-                .scrollTargetLayout()
-                .padding(.horizontal, 16)
-                .padding(.top, 12)
-                .padding(.bottom, 140)
+                .task {
+                    // Wait one runloop so the LazyVStack has realized the
+                    // surrounding years before we ask the proxy to scroll.
+                    try? await Task.sleep(for: .milliseconds(120))
+                    proxy.scrollTo(currentYear, anchor: .top)
+                }
             }
-            .scrollPosition(id: $scrollAnchor, anchor: .top)
 
             bottomChrome
         }
