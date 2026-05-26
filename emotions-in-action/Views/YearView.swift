@@ -63,9 +63,31 @@ struct YearView: View {
 
             bottomChrome
         }
+        .overlay(alignment: .top) { topFade }
+        .toolbar(.hidden, for: .navigationBar)
         // Same cap as CalendarView — the 3-column grid math doesn't survive
         // accessibility-5 sizing without overlap.
         .dynamicTypeSize(...(.xxLarge))
+    }
+
+    // MARK: - Top chrome (status-bar mask)
+
+    /// Opaque-to-transparent fade pinned to the top of the screen so day
+    /// rows from the previous year fade out cleanly behind the status bar
+    /// / dynamic island instead of butting up against the time readout.
+    private var topFade: some View {
+        LinearGradient(
+            gradient: Gradient(stops: [
+                .init(color: Self.backgroundColor, location: 0),
+                .init(color: Self.backgroundColor, location: 0.6),
+                .init(color: Self.backgroundColor.opacity(0), location: 1),
+            ]),
+            startPoint: .top, endPoint: .bottom
+        )
+        .frame(height: 80)
+        .frame(maxWidth: .infinity)
+        .ignoresSafeArea(edges: .top)
+        .allowsHitTesting(false)
     }
 
     // MARK: - Year section
@@ -82,7 +104,7 @@ struct YearView: View {
                 .fill(Self.hairlineColor)
                 .frame(height: 0.5)
 
-            LazyVGrid(columns: Self.columns, spacing: 24) {
+            LazyVGrid(columns: Self.columns, spacing: 16) {
                 ForEach(1...12, id: \.self) { month in
                     monthCard(year: year, month: month)
                 }
@@ -103,15 +125,17 @@ struct YearView: View {
 
     private var bottomChrome: some View {
         ZStack(alignment: .bottomLeading) {
+            // Softer than CalendarView's fade: YearView has multiple months
+            // in the bottom strip and a heavier fade would swallow them. Just
+            // enough to keep the Today pill legible against scrolled content.
             LinearGradient(
                 gradient: Gradient(stops: [
                     .init(color: Self.backgroundColor.opacity(0), location: 0),
-                    .init(color: Self.backgroundColor.opacity(0.85), location: 0.7),
-                    .init(color: Self.backgroundColor, location: 1),
+                    .init(color: Self.backgroundColor.opacity(0.5), location: 1),
                 ]),
                 startPoint: .top, endPoint: .bottom
             )
-            .frame(height: 120)
+            .frame(height: 60)
             .frame(maxWidth: .infinity)
             .allowsHitTesting(false)
 

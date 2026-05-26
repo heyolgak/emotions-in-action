@@ -10,18 +10,18 @@ struct MonthCard: View {
     let onTap: () -> Void
 
     private static let columns = Array(repeating: GridItem(.flexible(), spacing: 0), count: 7)
-    private static let rowHeight: CGFloat = 22
-    private static let circleSize: CGFloat = 20
+    private static let rowHeight: CGFloat = 16
+    private static let circleSize: CGFloat = 14
 
     var body: some View {
         Button(action: onTap) {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text(monthName)
                     .font(.system(size: 20, weight: .bold))
                     .foregroundStyle(.white)
                     .padding(.leading, 4)
 
-                LazyVGrid(columns: Self.columns, spacing: 4) {
+                LazyVGrid(columns: Self.columns, spacing: 2) {
                     ForEach(0..<42, id: \.self) { i in
                         cell(at: i)
                     }
@@ -41,7 +41,7 @@ struct MonthCard: View {
         if let day = dayNumber(at: index), let cellDate = cellDate(dayNumber: day) {
             let isToday = CalendarMath.sameDay(cellDate, today)
             Text("\(day)")
-                .font(.system(size: 13, weight: isToday ? .semibold : .regular))
+                .font(.system(size: 10, weight: isToday ? .semibold : .regular))
                 .foregroundStyle(isToday ? .black : .white)
                 .frame(width: Self.circleSize, height: Self.circleSize)
                 .background(Circle().fill(isToday ? Color.white : .clear))
