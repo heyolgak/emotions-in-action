@@ -113,7 +113,6 @@ struct CalendarView: View {
 
             topChromeContent
                 .ignoresSafeArea(edges: .top)
-                .allowsHitTesting(false)
         }
         .toolbar(.hidden, for: .navigationBar)
         // Calendar chrome uses absolute positioning that can't scale

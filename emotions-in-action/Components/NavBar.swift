@@ -41,10 +41,15 @@ struct NavBar: View {
 
 // MARK: - Calendar tab
 
-/// Wraps the Calendar tab so a future `YearView` can replace `CalendarView`
-/// by flipping `mode` (added in a later PR). `targetDate` is the scroll
-/// anchor passed to `CalendarView` — currently always today, set to the
-/// tapped month when the year view jumps the user into a specific month.
+/// Swaps between `CalendarView` (month grid) and `YearView` (year grid).
+/// `mode` flips on year-pill tap and back on month-card tap / Today-pill
+/// tap. `targetDate` is the scroll anchor passed to `CalendarView` so the
+/// month view lands on the month the user picked from the year grid.
+///
+/// The swap is a `@State` flip, not a `NavigationLink` push — there is no
+/// back gesture or back chevron, and the system tab bar stays visible.
+/// `DayView` push from `CalendarView` continues to work via the existing
+/// `navigationDestination(for: Date.self)` on the shared NavigationStack.
 private enum CalendarMode { case month, year }
 
 private struct CalendarTab: View {
@@ -53,7 +58,26 @@ private struct CalendarTab: View {
 
     var body: some View {
         NavigationStack {
-            CalendarView(today: .now, initialScrollDate: targetDate)
+            switch mode {
+            case .month:
+                CalendarView(
+                    today: .now,
+                    initialScrollDate: targetDate,
+                    onYearTap: { mode = .year }
+                )
+            case .year:
+                YearView(
+                    today: .now,
+                    onSelectMonth: { monthStart in
+                        targetDate = monthStart
+                        mode = .month
+                    },
+                    onTodayTap: {
+                        targetDate = .now
+                        mode = .month
+                    }
+                )
+            }
         }
     }
 }
